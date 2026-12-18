@@ -1,0 +1,30 @@
+name: Notion mirror sync
+
+# Copies the tracker's daily numbers into the Notion database "عمر — التراكر".
+# Read-only on the tracker: it calls getAppData and never writes back.
+on:
+  schedule:
+    # Every 5 minutes. This is GitHub's minimum; change it here for another
+    # interval, e.g. "0 * * * *" for hourly.
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: notion-mirror
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync tracker to Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ vars.NOTION_DATABASE_ID }}
+          TRACKER_ENDPOINT: ${{ vars.TRACKER_ENDPOINT }}
+        run: python notion_mirror.py
