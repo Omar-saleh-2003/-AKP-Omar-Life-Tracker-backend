@@ -27,4 +27,4 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_DATABASE_ID: ${{ vars.NOTION_DATABASE_ID }}
           TRACKER_ENDPOINT: ${{ vars.TRACKER_ENDPOINT }}
-        run: python notion_mirror.py
+        run: python sync/notion_mirror.py
