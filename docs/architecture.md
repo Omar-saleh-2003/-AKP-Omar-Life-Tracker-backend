@@ -1,4 +1,4 @@
-# Architecture — AKP Omar Life Tracker
+# Architecture: AKP Omar Life Tracker
 
 هذا الملف يشرح نفس الصورة التي في `README.md` بتفصيل أكبر: ما هي المكوّنات، وكيف تتحرك
 البيانات بينها، وأين نقاط الضعف. الملف المرجعي للكود هو `index.html`، وكل أسماء الدوال
