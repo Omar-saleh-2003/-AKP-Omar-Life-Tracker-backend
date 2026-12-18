@@ -1,180 +1,3037 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#7057e8">
-  <title>AKP - Omar Life Tracker</title>
-  <style>
-    :root{--bg:#f5f6fb;--card:#fff;--text:#182235;--muted:#748096;--line:#e5e8f0;--primary:#7057e8;--teal:#2dbb99;--danger:#b54728;--shadow:0 12px 35px #202b4510}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}body.dark{--bg:#0b1019;--card:#121a27;--text:#eef2f8;--muted:#9aa7ba;--line:#283244;--shadow:none}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}a{color:var(--primary)}
-    .sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:var(--card);border-right:1px solid var(--line);padding:22px;z-index:4}.brand{display:flex;gap:12px;align-items:center;margin-bottom:30px}.logo{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,var(--primary),#9279ff);color:#fff;font-weight:900}.brand small{display:block;color:var(--muted);margin-top:3px}.nav{display:grid;gap:7px}.nav button{border:0;border-radius:13px;background:transparent;color:var(--muted);padding:13px;text-align:left;transition:.18s}.nav button:hover{background:var(--bg);color:var(--text)}.nav button.active{background:var(--primary);color:#fff}
-    main{max-width:1180px;margin-left:240px;padding:25px 30px 70px}.header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.header p{color:var(--muted);margin:0;font-size:13px}.header h1{margin:5px 0;font-size:26px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow)}.hero{background:linear-gradient(130deg,#1b2233,#384467);color:#fff;border:0}.heroTop{display:flex;align-items:center;justify-content:space-between;gap:15px}.hero h2{margin:8px 0;font-size:30px}.hero p{margin:0;color:#d2d9e7}.ring{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) var(--p),#ffffff20 0);position:relative;font-weight:900;font-size:20px;flex:0 0 auto}.ring:after{content:"";position:absolute;inset:8px;border-radius:50%;background:#293247}.ring span{position:relative;z-index:1}.bar{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--teal));border-radius:20px;transition:width .25s}.grid{display:grid;gap:16px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.sectionTitle{margin:22px 2px 9px;color:var(--muted);font-size:12px;letter-spacing:.7px}.habit{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.check{width:33px;height:33px;flex-shrink:0;border:2px solid #c6ccda;border-radius:50%;background:transparent;color:transparent}.check.done{background:var(--teal);border-color:var(--teal);color:#fff}.grow{flex:1;min-width:0;cursor:pointer}.grow b{display:block}.grow small,.muted{color:var(--muted)}.doneText{text-decoration:line-through;color:var(--muted)}.prayers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.prayer{background:var(--bg);padding:10px;border-radius:13px}.prayer select{margin-top:7px;padding:8px;font-size:12px}.moods{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.moods button{border:0;border-radius:13px;padding:10px 14px;background:var(--bg);font-size:21px}.moods button.on{outline:2px solid var(--primary)}
-    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card);color:var(--text)}textarea{resize:vertical;min-height:110px}.primary,.secondary,.danger,.iconbtn{border:0;border-radius:12px;padding:11px 14px;transition:.18s}.primary{background:var(--primary);color:#fff}.secondary,.iconbtn{background:var(--bg);color:var(--text);border:1px solid var(--line)}.danger{background:#fff0e9;color:var(--danger)}.primary:hover:not(:disabled),.secondary:hover:not(:disabled),.iconbtn:hover:not(:disabled){transform:translateY(-1px)}input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #7057e82c;border-color:var(--primary)}.view{display:none}.view.active{display:block}.kpi p{color:var(--muted);margin:0}.kpi h2{margin:8px 0}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}.day{aspect-ratio:1;border:0;border-radius:11px;background:var(--bg);color:var(--text)}.day.good{background:var(--teal);color:#fff}.day.mid{background:#e9e4ff;color:#5d43cf}.settingsRow,.entry{padding:12px;background:var(--bg);border-radius:13px;margin-top:8px}.settingsRow{display:flex;justify-content:space-between;gap:12px;align-items:center}.entryHead{display:flex;justify-content:space-between;gap:10px;align-items:start}.entry p{white-space:pre-wrap;line-height:1.55}.pill{display:inline-block;font-size:11px;border-radius:30px;padding:4px 8px;background:#eae6ff;color:#5a43ca}.form{display:grid;gap:12px;margin-top:14px}.form label{display:grid;gap:6px}.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;place-items:center;padding:15px}.modal.open{display:grid}.modalBox{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:22px;padding:20px}.modalHead{display:flex;justify-content:space-between;align-items:center}.toast{position:fixed;bottom:20px;right:20px;background:#172033;color:#fff;padding:12px 16px;border-radius:12px;display:none;z-index:20;max-width:90vw}.file{display:none}.chart{height:145px;display:flex;align-items:end;gap:9px;margin-top:20px}.chart i{flex:1;background:linear-gradient(#a998f2,var(--primary));border-radius:8px 8px 0 0;min-height:5px}.actions{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:12px}.status{font-size:12px;color:var(--muted);margin-top:8px}.connected{color:#08765f;background:#e8faf5;border:1px solid #bcebdd}.disconnected{color:#a34222;background:#fff0e9;border:1px solid #ffd7c7}.syncing{color:#5d43cf;background:#f0edff;border:1px solid #ddd5ff}.empty{padding:20px;text-align:center}.welcome{margin-bottom:16px}.welcome p{line-height:1.8}.calendarHead{font-size:11px;color:var(--muted);text-align:center}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:800px){.sidebar{inset:auto 0 0;width:auto;height:70px;padding:6px 7px;border-right:0;border-top:1px solid var(--line)}.brand{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{font-size:10px;padding:9px 5px;text-align:center;flex:1}.nav button span{display:block;margin-top:3px}main{margin:0;padding:16px 12px 90px}.grid2,.grid3{grid-template-columns:1fr}.prayers{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h2{font-size:25px}.ring{width:85px;height:85px}.header h1{font-size:21px}.toast{bottom:82px;left:12px;right:12px}.header{align-items:flex-start}.actions{justify-content:flex-end}}
-  </style>
-</head>
-<body>
-  <aside class="sidebar">
-    <div class="brand"><div class="logo">AKP</div><div><b>Omar Life Tracker</b><small>Build gently. Track clearly.</small></div></div>
-    <nav class="nav" aria-label="Main navigation">
-      <button class="active" data-view="today">◉ <span>Today</span></button>
-      <button data-view="journal">✎ <span>Journal</span></button>
-      <button data-view="calendar">▦ <span>Calendar</span></button>
-      <button data-view="goals">◎ <span>Goals</span></button>
-      <button data-view="progress">▥ <span>Progress</span></button>
-      <button data-view="settings">⚙ <span>Settings</span></button>
-    </nav>
-  </aside>
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#7057e8" />
+    <title>AKP - Omar Life Tracker</title>
+    <link rel="icon" id="appFavicon" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #f5f6fb;
+        --card: #fff;
+        --text: #182235;
+        --muted: #748096;
+        --line: #e5e8f0;
+        --primary: #7057e8;
+        --teal: #2dbb99;
+        --danger: #b54728;
+        --shadow: 0 12px 35px #202b4510;
+        --gap-small: 8px;
+        --gap-medium: 12px;
+        --gap-large: 16px;
+        --pad-card: 18px;
+        --radius-card: 22px;
+        --font-body: 15px;
+        --font-small: 12px;
+        --font-section: 19px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          var(--font-body) Inter,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Arial,
+          sans-serif;
+        line-height: 1.5;
+      }
+      h2,
+      h3 {
+        line-height: 1.25;
+      }
+      h2 {
+        font-size: var(--font-section);
+      }
+      h3 {
+        font-size: 16px;
+      }
+      .space-before {
+        margin-block-start: var(--gap-large);
+      }
+      .space-before-md {
+        margin-block-start: var(--gap-medium);
+      }
+      body.dark {
+        --bg: #0b1019;
+        --card: #121a27;
+        --text: #eef2f8;
+        --muted: #9aa7ba;
+        --line: #283244;
+        --shadow: none;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+      a {
+        color: var(--primary);
+      }
+      .sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: 240px;
+        background: var(--card);
+        border-inline-end: 1px solid var(--line);
+        padding: 22px;
+        z-index: 4;
+      }
+      .brand {
+        display: flex;
+        gap: var(--gap-medium);
+        align-items: center;
+        margin-bottom: 30px;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+      }
+      .brand small {
+        display: block;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .nav {
+        display: grid;
+        gap: 7px;
+      }
+      .nav button {
+        border: 0;
+        border-radius: 13px;
+        background: transparent;
+        color: var(--muted);
+        padding: 13px;
+        text-align: start;
+        transition: 0.18s;
+      }
+      .nav button:hover {
+        background: var(--bg);
+        color: var(--text);
+      }
+      .nav button.active {
+        background: var(--primary);
+        color: #fff;
+      }
+      main {
+        max-width: 1180px;
+        margin-inline-start: 240px;
+        padding: 25px 30px 70px;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      .header p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 13px;
+      }
+      .header h1 {
+        margin: 5px 0;
+        font-size: 26px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        padding: var(--pad-card);
+        box-shadow: var(--shadow);
+      }
+      .hero {
+        background: linear-gradient(130deg, #1b2233, #384467);
+        color: #fff;
+        border: 0;
+      }
+      .heroTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      .hero h2 {
+        margin: 8px 0;
+        font-size: 30px;
+      }
+      .hero p {
+        margin: 0;
+        color: #d2d9e7;
+      }
+      .ring {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: conic-gradient(var(--teal) var(--p), #ffffff20 0);
+        position: relative;
+        font-weight: 900;
+        font-size: 20px;
+        flex: 0 0 auto;
+      }
+      .ring:after {
+        content: '';
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        background: #293247;
+      }
+      .ring span {
+        position: relative;
+        z-index: 1;
+      }
+      .bar {
+        height: 8px;
+        background: var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 14px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--teal));
+        border-radius: 20px;
+        transition: width 0.25s;
+      }
+      .grid {
+        display: grid;
+        gap: var(--gap-large);
+      }
+      .grid2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .sectionTitle {
+        margin: 22px 2px 9px;
+        color: var(--muted);
+        font-size: var(--font-small);
+        letter-spacing: 0.7px;
+      }
+      .habit {
+        display: flex;
+        gap: var(--gap-medium);
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .habit:last-child {
+        border: 0;
+      }
+      .check {
+        width: 33px;
+        height: 33px;
+        flex-shrink: 0;
+        border: 2px solid #c6ccda;
+        border-radius: 50%;
+        background: transparent;
+        color: transparent;
+      }
+      .check.done {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #fff;
+      }
+      .grow {
+        flex: 1;
+        min-width: 0;
+        cursor: pointer;
+      }
+      .grow b {
+        display: block;
+      }
+      .grow small,
+      .muted {
+        color: var(--muted);
+      }
+      .doneText {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .prayers {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--gap-small);
+      }
+      .prayer {
+        background: var(--bg);
+        padding: 10px;
+        border-radius: 13px;
+      }
+      .prayer select {
+        margin-top: 7px;
+        padding: 8px;
+        font-size: var(--font-small);
+      }
+      .moods {
+        display: flex;
+        gap: var(--gap-small);
+        margin: 14px 0;
+        flex-wrap: wrap;
+      }
+      .moods button {
+        border: 0;
+        border-radius: 13px;
+        padding: 10px 14px;
+        background: var(--bg);
+        font-size: 21px;
+      }
+      .moods button.on {
+        outline: 2px solid var(--primary);
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 11px;
+        background: var(--card);
+        color: var(--text);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+      .primary,
+      .secondary,
+      .danger,
+      .iconbtn {
+        border: 0;
+        border-radius: 12px;
+        padding: 11px 14px;
+        transition: 0.18s;
+      }
+      .primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .secondary,
+      .iconbtn {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+      .danger {
+        background: #fff0e9;
+        color: var(--danger);
+      }
+      .primary:hover:not(:disabled),
+      .secondary:hover:not(:disabled),
+      .iconbtn:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+      input:focus,
+      select:focus,
+      textarea:focus,
+      button:focus-visible {
+        outline: 3px solid #7057e82c;
+        border-color: var(--primary);
+      }
+      .view {
+        display: none;
+      }
+      .view.active {
+        display: block;
+      }
+      .kpi p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .kpi h2 {
+        margin: 8px 0;
+      }
+      .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: var(--gap-small);
+        margin-top: 14px;
+      }
+      .day {
+        aspect-ratio: 1;
+        border: 0;
+        border-radius: 11px;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .day.good {
+        background: var(--teal);
+        color: #fff;
+      }
+      .day.mid {
+        background: #e9e4ff;
+        color: #5d43cf;
+      }
+      .settingsRow,
+      .entry {
+        padding: 12px;
+        background: var(--bg);
+        border-radius: 13px;
+        margin-top: 8px;
+      }
+      .settingsRow {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--gap-medium);
+        align-items: center;
+      }
+      .entryHead {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: start;
+      }
+      .entry p {
+        white-space: pre-wrap;
+        line-height: 1.55;
+      }
+      .pill {
+        display: inline-block;
+        font-size: 11px;
+        border-radius: 30px;
+        padding: 4px 8px;
+        background: #eae6ff;
+        color: #5a43ca;
+      }
+      .form {
+        display: grid;
+        gap: var(--gap-medium);
+        margin-top: 14px;
+      }
+      .form label {
+        display: grid;
+        gap: 6px;
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #0008;
+        z-index: 10;
+        place-items: center;
+        padding: 15px;
+      }
+      .modal.open {
+        display: grid;
+      }
+      .modalBox {
+        width: min(520px, 100%);
+        max-height: 90vh;
+        overflow: auto;
+        background: var(--card);
+        border-radius: var(--radius-card);
+        padding: 20px;
+      }
+      .modalHead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        inset-inline-end: 20px;
+        background: #172033;
+        color: #fff;
+        padding: 12px 16px;
+        border-radius: 12px;
+        display: none;
+        z-index: 20;
+        max-width: 90vw;
+      }
+      .file {
+        display: none;
+      }
+      .chart {
+        height: 145px;
+        display: flex;
+        align-items: end;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      .chart i {
+        flex: 1;
+        background: linear-gradient(#a998f2, var(--primary));
+        border-radius: 8px 8px 0 0;
+        min-height: 5px;
+      }
+      .actions {
+        display: flex;
+        gap: var(--gap-small);
+        flex-wrap: wrap;
+      }
+      .small {
+        font-size: var(--font-small);
+      }
+      .status {
+        font-size: var(--font-small);
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .connected {
+        color: #08765f;
+        background: #e8faf5;
+        border: 1px solid #bcebdd;
+      }
+      .disconnected {
+        color: #a34222;
+        background: #fff0e9;
+        border: 1px solid #ffd7c7;
+      }
+      .syncing {
+        color: #5d43cf;
+        background: #f0edff;
+        border: 1px solid #ddd5ff;
+      }
+      .empty {
+        padding: 20px;
+        text-align: center;
+      }
+      .welcome {
+        margin-block-end: var(--gap-large);
+      }
+      .welcome p {
+        line-height: 1.8;
+      }
+      .calendarHead {
+        font-size: 11px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      @media (max-width: 800px) {
+        :root {
+          --nav-height: 68px;
+          --nav-safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .sidebar {
+          inset: auto 0 0;
+          width: auto;
+          height: calc(var(--nav-height) + var(--nav-safe-bottom));
+          padding: 6px 10px calc(6px + var(--nav-safe-bottom));
+          border-inline-end: 0;
+          border-top: 1px solid var(--line);
+          display: grid;
+          align-items: center;
+        }
+        .brand {
+          display: none;
+        }
+        .nav {
+          display: grid;
+          grid-template-columns: repeat(7, minmax(0, 1fr));
+          gap: 4px;
+        }
+        .nav button {
+          display: grid;
+          align-content: center;
+          justify-items: center;
+          gap: 2px;
+          min-width: 0;
+          min-height: 44px;
+          font-size: 11px;
+          line-height: 1.2;
+          padding: 4px 2px;
+          text-align: center;
+        }
+        .nav .tab-icon {
+          font-size: 15px;
+          line-height: 1.05;
+        }
+        .nav .tab-label {
+          display: block;
+          white-space: nowrap;
+        }
+        main {
+          margin: 0;
+          padding: 16px 12px calc(var(--nav-height) + var(--nav-safe-bottom) + 16px);
+        }
+        .grid2,
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+        .prayers {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero h2 {
+          font-size: 25px;
+        }
+        .ring {
+          width: 85px;
+          height: 85px;
+        }
+        .header h1 {
+          font-size: 21px;
+        }
+        .toast {
+          bottom: calc(var(--nav-height) + var(--nav-safe-bottom) + 12px);
+          left: 12px;
+          right: 12px;
+        }
+        .header {
+          align-items: flex-start;
+        }
+        .header > .actions {
+          flex: 0 0 auto;
+          flex-wrap: nowrap;
+        }
+        .actions {
+          justify-content: flex-end;
+        }
+      }
 
-  <main>
-    <header class="header">
-      <div><p id="dateText"></p><h1 id="greeting">Welcome back 👋</h1></div>
-      <div class="actions"><button class="iconbtn" id="syncBtn" title="Sync">↻ Sync</button><button class="iconbtn" id="themeBtn" title="Toggle theme">☾</button></div>
-    </header>
+      /* Seven labels need more room on narrow phones; use two rows instead of shrinking the text. */
+      @media (max-width: 380px) {
+        :root {
+          --nav-height: 108px;
+        }
+        .sidebar {
+          padding-inline: 12px;
+        }
+        .nav {
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+        .nav button {
+          grid-column: span 2;
+          font-size: 12px;
+        }
+        .nav button:nth-child(n + 5) {
+          grid-row: 2;
+        }
+        .nav button:nth-child(5) {
+          grid-column: 2 / span 2;
+        }
+      }
 
-    <section id="today" class="view active">
-      <div class="card welcome"><span class="pill">AI Coach · رسالة اليوم</span><h3 id="welcomeTitle">رسالة صغيرة ليك يا عمر 👋</h3><p id="welcomeMessage">خلّينا نبدأ اليوم بخطوة واحدة بسيطة.</p><small id="welcomeStatus" class="muted">بيجهّز رسالتك...</small></div>
-      <div class="card hero"><div class="heroTop"><div><p>Today's Progress</p><h2 id="heroPct">0% Completed</h2><p id="heroSub">Every step counts.</p></div><div class="ring" id="ring" style="--p:0%"><span id="ringText">0%</span></div></div><div class="bar"><i id="heroBar" style="width:0%"></i></div></div>
-      <div id="prayerCard" class="card" style="margin-top:16px"></div>
-      <div id="habitGroups"></div>
-      <div class="card" style="margin-top:16px"><h3>Daily Check-in</h3><p id="checkSummary" class="muted"></p><div class="moods" id="moods"></div><label class="muted small" for="proudInput">One thing I'm proud of</label><input id="proudInput" placeholder="Even a small win counts..."><button class="primary" style="margin-top:10px" id="saveProudBtn">Save check-in</button></div>
-    </section>
-
-    <section id="journal" class="view">
-      <div class="grid grid2">
-        <div class="card"><h2 style="margin-top:0">Your Journal</h2><p class="muted">Write honestly. Add a voice note if you prefer talking. Entries and audio are stored in your Google account after setup.</p>
-          <form id="journalForm" class="form"><label>Title<input id="journalTitle" maxlength="160" placeholder="What is on your mind?"></label><label>Entry<textarea id="journalText" placeholder="Write your thoughts, what happened today, what you learned..."></textarea></label><label>How are you feeling?<select id="journalMood"><option>Okay</option><option>Happy</option><option>Grateful</option><option>Stressed</option><option>Sad</option><option>Angry</option><option>Motivated</option></select></label>
-            <div><label>Voice recording</label><div class="actions" style="margin-top:7px"><button type="button" class="secondary" id="recordBtn">● Start recording</button><button type="button" class="secondary" id="stopBtn" disabled>■ Stop</button><label class="secondary" style="cursor:pointer">Upload audio<input class="file" type="file" id="audioUpload" accept="audio/*"></label></div><audio id="audioPreview" controls style="width:100%;margin-top:10px;display:none"></audio><p id="recordStatus" class="status">Recording stays on this page until you save the entry.</p></div>
-            <button class="primary" type="submit">Save journal entry</button>
-          </form>
-        </div>
-        <div class="card"><div class="entryHead"><div><h2 style="margin:0">AI Life Coach</h2><p class="muted">A thoughtful review of your day, not a replacement for professional support.</p></div><span class="pill">Gemini</span></div><label class="muted small" for="coachTone">What should the coach focus on?</label><select id="coachTone" style="margin:7px 0 10px"><option value="balanced">Balanced: kind but honest</option><option value="kind">Gentle and encouraging</option><option value="direct">Direct and accountable</option></select><button class="primary" id="coachBtn">Review my day</button><div id="coachResult" class="entry" style="display:none;white-space:pre-wrap;line-height:1.6"></div><p class="status">The coach receives today's habits, prayer check-in, mood, and recent journal entries only when you request a review.</p></div>
+      [dir='rtl'] input[type='number'] {
+        direction: ltr;
+        text-align: right;
+      }
+      .digits {
+        unicode-bidi: isolate;
+        direction: ltr;
+        display: inline-block;
+        font-variant-numeric: tabular-nums;
+      }
+      .langGroup {
+        display: inline-flex;
+        gap: 6px;
+        flex-shrink: 0;
+        align-items: center;
+      }
+      .langGroup button {
+        min-width: 44px;
+        min-height: 42px;
+        padding: 7px 10px;
+      }
+      .langGroup button[aria-pressed='true'] {
+        background: var(--primary);
+        color: #fff;
+      }
+      .moods button {
+        min-height: 42px;
+      }
+      .choiceOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: #161824aa;
+      }
+      .choiceOverlay[hidden] {
+        display: none;
+      }
+      .choiceCard {
+        width: min(100%, 380px);
+        border-radius: var(--radius-card);
+        background: var(--card);
+        padding: 24px;
+        color: var(--text);
+        box-shadow: 0 18px 64px #0004;
+        text-align: center;
+      }
+      .choiceCard h2 {
+        margin: 0 0 4px;
+        font-size: 23px;
+      }
+      .choiceCard p {
+        margin: 0 0 10px;
+        color: var(--muted);
+      }
+      .choiceCard .actions {
+        justify-content: center;
+        margin-top: 18px;
+      }
+      .choiceCard button {
+        min-width: 126px;
+        min-height: 44px;
+      }
+      .weekPanel {
+        padding: 14px;
+        min-width: 0;
+      }
+      .weekHeading,
+      .weekSubHeading {
+        font-size: var(--font-section);
+        margin: 0;
+      }
+      .weekHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--gap-small);
+      }
+      .weekHeader p,
+      .weekMuted {
+        font-size: var(--font-small);
+        color: var(--muted);
+        margin: 5px 0 0;
+      }
+      .weekPager {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .weekPager button {
+        padding: 5px 10px;
+        min-height: 37px;
+        min-width: 36px;
+      }
+      .weekPager button:disabled {
+        opacity: 0.4;
+      }
+      .weekSummary {
+        background: #7057e814;
+        color: var(--text);
+        border-radius: 11px;
+        padding: 8px 10px;
+        font-size: 13px;
+        line-height: 1.55;
+        margin: 10px 0;
+      }
+      .weekMatrix {
+        display: grid;
+        grid-template-columns: minmax(46px, 1fr) minmax(0, 6.4fr);
+        gap: 4px;
+        align-items: end;
+      }
+      .weekCells {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 3px;
+        min-width: 0;
+      }
+      .weekCell,
+      .weekRowLabels {
+        min-width: 0;
+        display: grid;
+        grid-template-rows: 17px 16px repeat(3, 20px);
+        align-items: center;
+        text-align: center;
+        font-size: 10px;
+        padding: 4px 0;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        color: var(--muted);
+      }
+      .weekCell {
+        background: var(--bg);
+        white-space: nowrap;
+      }
+      .weekCell b,
+      .weekCell .digits {
+        min-width: 0;
+      }
+      .weekLogged {
+        color: var(--text);
+      }
+      .weekToday {
+        border-color: var(--primary);
+      }
+      .weekDayNum {
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+      .weekScore {
+        font-weight: 750;
+        color: inherit;
+      }
+      .weekLogged .weekScore {
+        color: var(--primary);
+      }
+      .weekRowLabels {
+        text-align: start;
+        white-space: nowrap;
+      }
+      .weekDetail {
+        font-size: var(--font-small);
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .weekDetail summary,
+      .weekWeightEntry summary {
+        cursor: pointer;
+      }
+      .weekDetail p,
+      .weekWeightEntry p {
+        margin: 5px 0 0;
+        line-height: 1.55;
+      }
+      .weekRanks {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--gap-small);
+        margin: 10px 0;
+      }
+      .weekRank {
+        min-width: 0;
+        padding: 10px 12px;
+      }
+      .weekRank p {
+        font-size: var(--font-small);
+        color: var(--muted);
+        margin: 0 0 3px;
+      }
+      .weekRank b {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .weekRank bdi {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 2px;
+      }
+      .weekChartNumber {
+        color: var(--primary);
+        font-weight: 750;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .weekWeightChart svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 136px;
+        margin-top: 4px;
+      }
+      .weekChartGuide {
+        stroke: var(--line);
+        stroke-width: 2;
+        stroke-dasharray: 3 5;
+      }
+      .weekChartLine {
+        stroke: var(--primary);
+        stroke-width: 4;
+        stroke-linecap: round;
+      }
+      .weekChartPoints {
+        fill: var(--card);
+        stroke: var(--primary);
+        stroke-width: 4;
+      }
+      .weekDatesAxis {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 11px;
+        gap: 10px;
+      }
+      .weekWeightEntry {
+        border-top: 1px solid var(--line);
+        padding-top: 7px;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+      .weekForm {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--gap-small);
+        margin-top: 9px;
+      }
+      .weekForm label {
+        display: grid;
+        gap: 2px;
+        align-content: start;
+      }
+      .weekForm button,
+      .weekForm p {
+        grid-column: 1/-1;
+      }
+      @media (max-width: 360px) {
+        .weekPanel {
+          padding: 11px;
+        }
+        .weekCell,
+        .weekRowLabels {
+          font-size: 9px;
+        }
+        .weekMatrix {
+          grid-template-columns: 41px minmax(0, 1fr);
+        }
+        .weekCells {
+          gap: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar" id="appSidebar">
+      <div class="brand">
+        <svg
+          class="logo"
+          id="brandMark"
+          viewBox="0 0 108 108"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect x="4" y="4" width="100" height="100" rx="23" fill="#212327" />
+          <path
+            d="M73 45 A21 21 0 1 1 63 35"
+            fill="none"
+            stroke="#f5f1ea"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <circle cx="72" cy="35" r="4.5" fill="#d49a73" />
+        </svg>
+        <div><b>Omar Life Tracker</b><small>Build gently. Track clearly.</small></div>
       </div>
-      <div class="card" style="margin-top:16px"><div class="entryHead"><div><h3 style="margin:0">Past entries</h3><p class="muted">Your saved notes and audio links.</p></div><button class="secondary" id="refreshJournalBtn">Refresh</button></div><div id="journalEntries"></div></div>
-    </section>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-view="today">
+          <span class="tab-icon" aria-hidden="true">◉</span><span class="tab-label">Today</span>
+        </button>
+        <button data-view="journal">
+          <span class="tab-icon" aria-hidden="true">✎</span><span class="tab-label">Journal</span>
+        </button>
+        <button data-view="calendar">
+          <span class="tab-icon" aria-hidden="true">▦</span><span class="tab-label">Calendar</span>
+        </button>
+        <button data-view="goals">
+          <span class="tab-icon" aria-hidden="true">◎</span><span class="tab-label">Goals</span>
+        </button>
+        <button data-view="progress">
+          <span class="tab-icon" aria-hidden="true">▥</span><span class="tab-label">Progress</span>
+        </button>
+        <button data-view="settings">
+          <span class="tab-icon" aria-hidden="true">⚙</span><span class="tab-label">Settings</span>
+        </button>
+        <button id="weekTab" data-view="week">
+          <span class="tab-icon" aria-hidden="true">◫</span><span class="tab-label">الأسبوع</span>
+        </button>
+      </nav>
+    </aside>
 
-    <section id="calendar" class="view"><div class="card"><h2>Calendar</h2><p class="muted">Choose a day to review the habits you completed.</p><div class="calendar" id="calendarGrid"></div><div id="dayReview"></div></div></section>
-    <section id="goals" class="view"><div class="card"><div class="entryHead"><div><h2 style="margin:0">Goals</h2><p id="goalSummary" class="muted"></p></div><button class="primary" id="addGoalBtn">＋ Add goal</button></div></div><div class="grid grid2" id="goalsGrid" style="margin-top:16px"></div></section>
-    <section id="progress" class="view"><div class="grid grid3" id="kpis"></div><div class="grid grid2" style="margin-top:16px"><div class="card"><h3>Habits to celebrate</h3><div id="topHabits"></div></div><div class="card"><h3>Good areas to focus on</h3><div id="focusHabits"></div></div></div><div class="card" style="margin-top:16px"><h3>Last 7 days</h3><div class="chart" id="weekChart"></div><div class="status">Bars show each day's completion percentage.</div></div></section>
-    <section id="settings" class="view"><div class="grid grid2"><div class="card"><h2>Preferences</h2><div class="form"><label>Your name<input id="nameInput"></label><label>Theme<select id="themeSelect"><option value="light">Light</option><option value="dark">Dark</option></select></label><button class="primary" id="saveSettingsBtn">Save settings</button></div></div><div class="card"><h2>Google connection</h2><p class="muted">The app stores tracker data in Google Sheets and audio files in Google Drive through Google Apps Script.</p><div id="connectionStatus" class="settingsRow syncing">Checking connection...</div><div class="actions" style="margin-top:12px"><button class="secondary" id="syncBtn2">Sync now</button><button class="secondary" id="exportBtn">Export backup</button><label class="secondary" style="cursor:pointer">Import backup<input class="file" type="file" id="importFile" accept="application/json"></label></div><p class="status">Keep the Gemini API key in Apps Script Properties, never in this HTML file.</p></div></div><div class="card" style="margin-top:16px"><div class="entryHead"><div><h2 style="margin:0">Habit settings</h2><p class="muted">Pause a habit without deleting its history.</p></div><button class="primary" id="addHabitBtn">＋ Add habit</button></div><div class="grid grid2" id="habitSettings" style="margin-top:12px"></div></div></section>
-  </main>
+    <main id="appMain">
+      <header class="header">
+        <div>
+          <p id="dateText"></p>
+          <h1 id="greeting">Welcome back 👋</h1>
+        </div>
+        <div class="actions">
+          <button class="iconbtn" id="syncBtn" title="Sync">↻ Sync</button
+          ><button class="iconbtn" id="themeBtn" title="Toggle theme">☾</button>
+        </div>
+      </header>
+      <p
+        id="appOfflineBanner"
+        role="status"
+        class="settingsRow disconnected"
+        style="display: none; margin: 0 0 14px"
+      ></p>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalBox"><div class="modalHead"><h3 id="modalTitle"></h3><button class="iconbtn" id="closeModalBtn">✕</button></div><div id="modalBody"></div></div></div>
+      <section id="today" class="view active">
+        <div class="card welcome">
+          <span class="pill">AI Coach · Daily message</span>
+          <h3 id="welcomeTitle">A little note for you</h3>
+          <p id="welcomeMessage">Let's start with one small step today.</p>
+          <small id="welcomeStatus" class="muted">Preparing your message…</small>
+        </div>
+        <div class="card hero">
+          <div class="heroTop">
+            <div>
+              <p>Today's Progress</p>
+              <h2 id="heroPct">0% Completed</h2>
+              <p id="heroSub">Every step counts.</p>
+            </div>
+            <div class="ring" id="ring" style="--p: 0%"><span id="ringText">0%</span></div>
+          </div>
+          <div class="bar"><i id="heroBar" style="width: 0%"></i></div>
+        </div>
+        <div id="prayerCard" class="card space-before"></div>
+        <div id="habitGroups"></div>
+        <div class="card space-before">
+          <h3>Daily Check-in</h3>
+          <p id="checkSummary" class="muted"></p>
+          <div class="moods" id="moods"></div>
+          <label class="muted small" for="proudInput">One thing I'm proud of</label
+          ><input id="proudInput" placeholder="Even a small win counts..." /><button
+            class="primary"
+            style="margin-top: 10px"
+            id="saveProudBtn"
+          >
+            Save check-in
+          </button>
+        </div>
+      </section>
 
-  <script>
-    'use strict';
+      <section id="journal" class="view">
+        <div class="grid grid2">
+          <div class="card">
+            <h2 style="margin-top: 0">Your Journal</h2>
+            <p class="muted">
+              Write honestly. Add a voice note if you prefer talking. Entries and audio are stored
+              in your Google account after setup.
+            </p>
+            <form id="journalForm" class="form">
+              <label
+                >Title<input
+                  id="journalTitle"
+                  maxlength="160"
+                  placeholder="What is on your mind?" /></label
+              ><label
+                >Entry<textarea
+                  id="journalText"
+                  placeholder="Write your thoughts, what happened today, what you learned..."
+                ></textarea></label
+              ><label
+                >How are you feeling?<select id="journalMood">
+                  <option>Okay</option>
+                  <option>Happy</option>
+                  <option>Grateful</option>
+                  <option>Stressed</option>
+                  <option>Sad</option>
+                  <option>Angry</option>
+                  <option>Motivated</option>
+                </select></label
+              >
+              <div>
+                <label>Voice recording</label>
+                <div class="actions" style="margin-top: 7px">
+                  <button type="button" class="secondary" id="recordBtn">● Start recording</button
+                  ><button type="button" class="secondary" id="stopBtn" disabled>■ Stop</button
+                  ><label class="secondary" style="cursor: pointer"
+                    >Upload audio<input class="file" type="file" id="audioUpload" accept="audio/*"
+                  /></label>
+                </div>
+                <audio
+                  id="audioPreview"
+                  controls
+                  style="width: 100%; margin-top: 10px; display: none"
+                ></audio>
+                <p id="recordStatus" class="status">
+                  Recording stays on this page until you save the entry.
+                </p>
+              </div>
+              <button class="primary" type="submit">Save journal entry</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="entryHead">
+              <div>
+                <h2 style="margin: 0">AI Life Coach</h2>
+                <p class="muted">
+                  A thoughtful review of your day, not a replacement for professional support.
+                </p>
+              </div>
+              <span class="pill">Gemini</span>
+            </div>
+            <label class="muted small" for="coachTone">What should the coach focus on?</label
+            ><select id="coachTone" style="margin: 7px 0 10px">
+              <option value="balanced">Balanced: kind but honest</option>
+              <option value="kind">Gentle and encouraging</option>
+              <option value="direct">Direct and accountable</option></select
+            ><button class="primary" id="coachBtn">Review my day</button>
+            <div
+              id="coachResult"
+              class="entry"
+              style="display: none; white-space: pre-wrap; line-height: 1.6"
+            ></div>
+            <p class="status">
+              The coach receives today's habits, prayer check-in, mood, and recent journal entries
+              only when you request a review.
+            </p>
+          </div>
+        </div>
+        <div class="card space-before">
+          <div class="entryHead">
+            <div>
+              <h3 style="margin: 0">Past entries</h3>
+              <p class="muted">Your saved notes and audio links.</p>
+            </div>
+            <button class="secondary" id="refreshJournalBtn">Refresh</button>
+          </div>
+          <div id="journalEntries"></div>
+        </div>
+      </section>
 
-    // Google Apps Script Web App URL. Keep it as a plain string, not an HTML link.
-    const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbwKncTwu7ZDjMXHw1tqK_sywCuQ3cof3tdqwz1i-c427jckOruDNj6G1_6Ni3lXofN4/exec';
-    const LOCAL_KEY = 'akpLifeTrackerDataV2';
-    const $ = id => document.getElementById(id);
-    const localDate = d => { const x = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return x.toISOString().slice(0, 10); };
-    const DAY = () => localDate(new Date());
-    const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      <section id="calendar" class="view">
+        <div class="card">
+          <h2>Calendar</h2>
+          <p class="muted">Choose a day to review the habits you completed.</p>
+          <div class="calendar" id="calendarGrid"></div>
+          <div id="dayReview"></div>
+        </div>
+      </section>
+      <section id="goals" class="view">
+        <div class="card">
+          <div class="entryHead">
+            <div>
+              <h2 style="margin: 0">Goals</h2>
+              <p id="goalSummary" class="muted"></p>
+            </div>
+            <button class="primary" id="addGoalBtn">＋ Add goal</button>
+          </div>
+        </div>
+        <div class="grid grid2 space-before" id="goalsGrid"></div>
+      </section>
+      <section id="progress" class="view">
+        <div class="grid grid3" id="kpis"></div>
+        <div class="grid grid2 space-before">
+          <div class="card">
+            <h3>Habits to celebrate</h3>
+            <div id="topHabits"></div>
+          </div>
+          <div class="card">
+            <h3>Good areas to focus on</h3>
+            <div id="focusHabits"></div>
+          </div>
+        </div>
+        <div class="card space-before">
+          <h3>Last 7 days</h3>
+          <div class="chart" id="weekChart"></div>
+          <div class="status">Bars show each day's completion percentage.</div>
+        </div>
+      </section>
+      <section id="settings" class="view">
+        <div class="grid grid2">
+          <div class="card">
+            <h2>Preferences</h2>
+            <div class="form">
+              <label>Your name<input id="nameInput" /></label
+              ><label
+                >Theme<select id="themeSelect">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select></label
+              >
+              <div class="settingsRow">
+                <span>Language</span>
+                <div
+                  id="languageSwitch"
+                  class="langGroup"
+                  role="group"
+                  aria-label="App language"
+                  dir="ltr"
+                >
+                  <button
+                    type="button"
+                    class="secondary"
+                    data-language="ar"
+                    lang="ar"
+                    aria-label="العربي"
+                  >
+                    AR</button
+                  ><button
+                    type="button"
+                    class="secondary"
+                    data-language="en"
+                    lang="en"
+                    aria-label="English"
+                  >
+                    EN
+                  </button>
+                </div>
+              </div>
+              <button class="primary" id="saveSettingsBtn">Save settings</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Google connection</h2>
+            <p class="muted">
+              The app stores tracker data in Google Sheets and audio files in Google Drive through
+              Google Apps Script.
+            </p>
+            <div id="connectionStatus" class="settingsRow syncing">Checking connection...</div>
+            <div class="actions space-before-md">
+              <button class="secondary" id="syncBtn2">Sync now</button
+              ><button class="secondary" id="exportBtn">Export backup</button
+              ><label class="secondary" style="cursor: pointer"
+                >Import backup<input
+                  class="file"
+                  type="file"
+                  id="importFile"
+                  accept="application/json"
+              /></label>
+            </div>
+            <p class="status">
+              Keep the Gemini API key in Apps Script Properties, never in this HTML file.
+            </p>
+          </div>
+        </div>
+        <div class="card space-before">
+          <div class="entryHead">
+            <div>
+              <h2 style="margin: 0">Habit settings</h2>
+              <p class="muted">Pause a habit without deleting its history.</p>
+            </div>
+            <button class="primary" id="addHabitBtn">＋ Add habit</button>
+          </div>
+          <div class="grid grid2 space-before-md" id="habitSettings"></div>
+        </div>
+      </section>
+      <section id="week" class="view" aria-labelledby="weekTitle">
+        <div class="card weekPanel">
+          <div class="weekHeader">
+            <div>
+              <h2 id="weekTitle" class="weekHeading" data-week-copy="title">أسبوعك</h2>
+              <p id="weekRange" dir="auto"></p>
+            </div>
+            <div class="weekPager">
+              <button id="weekPrev" class="secondary" type="button" data-week-label="prev">
+                ‹
+              </button>
+              <button id="weekCurrent" class="secondary" type="button" data-week-copy="now" hidden>
+                الأسبوع ده
+              </button>
+              <button id="weekNext" class="secondary" type="button" data-week-label="next">
+                ›
+              </button>
+            </div>
+          </div>
+          <p id="weekSummary" class="weekSummary" role="status"></p>
+          <div class="weekMatrix">
+            <div class="weekRowLabels" aria-hidden="true">
+              <span></span><span></span><span data-week-copy="prayers"></span
+              ><span data-week-copy="habits"></span><b data-week-copy="score"></b>
+            </div>
+            <div id="weekCells" class="weekCells" role="group"></div>
+          </div>
+          <details class="weekDetail">
+            <summary data-week-copy="calculation"></summary>
+            <p data-week-copy="detail"></p>
+            <p data-week-copy="rankings"></p>
+          </details>
+        </div>
+        <div class="weekRanks">
+          <div class="card weekRank">
+            <p data-week-copy="strongest"></p>
+            <b id="weekStrong" dir="auto"></b><bdi class="digits" id="weekStrongCount"></bdi>
+          </div>
+          <div class="card weekRank">
+            <p data-week-copy="weakest"></p>
+            <b id="weekWeak" dir="auto"></b><bdi class="digits" id="weekWeakCount"></bdi>
+          </div>
+        </div>
+        <div class="card weekPanel">
+          <div class="weekHeader">
+            <div>
+              <h3 class="weekSubHeading" data-week-copy="weights"></h3>
+              <p data-week-copy="lineDescription"></p>
+            </div>
+            <bdi class="weekChartNumber" id="weekCurrentWeight"></bdi>
+          </div>
+          <div id="weekWeightGraph"></div>
+          <details class="weekWeightEntry">
+            <summary data-week-copy="weightAdd"></summary>
+            <form class="weekForm" id="weekWeightForm">
+              <label
+                ><span data-week-copy="weightDate"></span
+                ><input id="weekWeightDate" type="date" required
+              /></label>
+              <label
+                ><span data-week-copy="weightValue"></span
+                ><input
+                  id="weekWeight"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  dir="ltr"
+                  maxlength="8"
+                  required
+              /></label>
+              <button class="primary" type="submit" data-week-copy="weightSave"></button>
+              <p class="weekMuted" data-week-copy="weightNote"></p>
+            </form>
+          </details>
+        </div>
+      </section>
+    </main>
 
-    const defaultHabits = [
-      ['quran','Quran','Deen','Daily','Pages'],['dhikr','Dhikr','Deen','Daily','Yes/No'],['qiyam','Qiyam Al-Layl','Deen','3x Week','Yes/No'],['work','Work','Work','Daily','Hours'],['study','Study','Study & Career','5x Week','Minutes'],['english','English Development','English','5x Week','Minutes'],['video','Record Myself Speaking','English','2x Week','Minutes'],['software','Software Skills','Study & Career','3x Week','Minutes'],['jobs','Job Search','Study & Career','3x Week','Number'],['linkedin','LinkedIn Content','Study & Career','2x Week','Number'],['reading','Reading','Study & Career','3x Week','Pages'],['exercise','Exercise','Health','4x Week','Minutes'],['walking','Walking','Health','Daily','Steps'],['diet','Diet','Health','Daily','Yes/No'],['water','Water','Health','Daily','Cups'],['sleep','Sleep','Health','Daily','Hours'],['phone','Phone Control','Digital Discipline','Daily','Hours'],['plan','Plan My Day','Organization','Daily','Yes/No'],['room','Organize Room / Workspace','Organization','Weekly','Yes/No'],['friend','Call an Old Friend','Relationships','Weekly','Yes/No'],['relative','Call a Relative','Relationships','Weekly','Yes/No']
-    ];
-    const initial = () => ({habits:defaultHabits.map(x => ({id:x[0],name:x[1],category:x[2],frequency:x[3],unit:x[4],active:true})),tracking:{},prayers:{},goals:[{id:1,name:'Exercise',value:0,target:4},{id:2,name:'Study',value:0,target:5},{id:3,name:'English',value:0,target:5},{id:4,name:'Apply to jobs',value:0,target:3},{id:5,name:'Call a relative',value:0,target:1}],reviews:{},journal:[],settings:{name:'Omar',theme:'light'}});
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modalBox">
+        <div class="modalHead">
+          <h3 id="modalTitle"></h3>
+          <button class="iconbtn" id="closeModalBtn" aria-label="Close">✕</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
 
-    let data = initial();
-    let recorder = null;
-    let recording = [];
-    let recordedBlob = null;
-    let serverConnected = false;
-    let saveTimer = null;
+    <div
+      class="choiceOverlay"
+      id="languageChoice"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="choiceTitle"
+      hidden
+    >
+      <div class="choiceCard" dir="rtl" lang="ar">
+        <h2 id="choiceTitle">اختار لغة التطبيق</h2>
+        <p dir="ltr" lang="en">Choose your app language</p>
+        <div class="actions" dir="rtl">
+          <button class="primary" type="button" data-language="ar" id="firstArabic" lang="ar">
+            العربي
+          </button>
+          <button class="secondary" type="button" data-language="en" lang="en">English</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      'use strict';
 
-    function toast(text){ const box=$('toast'); box.textContent=text; box.style.display='block'; clearTimeout(box._timer); box._timer=setTimeout(() => box.style.display='none',3200); }
-    function mergeData(source){ const defaults=initial(); const s=source && typeof source==='object'?source:{}; return {...defaults,...s,habits:Array.isArray(s.habits)?s.habits:defaults.habits,goals:Array.isArray(s.goals)?s.goals:defaults.goals,journal:Array.isArray(s.journal)?s.journal:[],tracking:s.tracking&&typeof s.tracking==='object'?s.tracking:{},prayers:s.prayers&&typeof s.prayers==='object'?s.prayers:{},reviews:s.reviews&&typeof s.reviews==='object'?s.reviews:{},settings:{...defaults.settings,...(s.settings||{})}}; }
-    function saveLocal(){ try{localStorage.setItem(LOCAL_KEY,JSON.stringify(data));}catch(error){console.warn('Local save failed',error);} }
-    function loadLocal(){ try{const raw=localStorage.getItem(LOCAL_KEY);if(!raw)return false;data=mergeData(JSON.parse(raw));return true;}catch(error){console.warn('Local load failed',error);return false;} }
+      // Google Apps Script Web App URL. Keep it as a plain string, not an HTML link.
+      const GOOGLE_API_URL =
+        'https://script.google.com/macros/s/AKfycbwKncTwu7ZDjMXHw1tqK_sywCuQ3cof3tdqwz1i-c427jckOruDNj6G1_6Ni3lXofN4/exec';
 
-    async function callServer(fn,args=[]){
-      if(!GOOGLE_API_URL.startsWith('https://script.google.com/macros/s/')) throw new Error('Google Apps Script URL is invalid.');
-      let response;
-      try{response=await fetch(GOOGLE_API_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})});}
-      catch(error){throw new Error('Could not reach Google Apps Script. Check deployment permissions and internet connection.');}
-      const text=await response.text();
-      if(!response.ok) throw new Error('Server returned HTTP '+response.status+'.');
-      let payload;
-      try{payload=JSON.parse(text);}catch(error){console.error('Non-JSON response:',text);throw new Error(text.includes('<html')?'The server returned HTML instead of JSON. Redeploy the Apps Script for anyone access.':'The server response is not valid JSON.');}
-      if(!payload || payload.success!==true) throw new Error(payload?.error||payload?.message||'The server request failed.');
-      return payload.result;
-    }
+      // Storage keys are shared with previous builds. The Week tab only writes its own weight store.
+      const LOCAL_KEY = 'akpLifeTrackerDataV2';
 
-    function setConnection(text,state){const el=$('connectionStatus');if(!el)return;el.textContent=text;el.className='settingsRow '+state;}
-    async function syncFromServer(silent=false){
-      setConnection('Connecting to Google...','syncing');
-      try{const result=await callServer('getAppData');data=mergeData(result?.data||result);serverConnected=true;saveLocal();render();setConnection('Connected to Google Sheets and Drive','connected');try{await loadJournal(true);}catch(error){console.warn(error);}if(!silent)toast('Synced with Google');return true;}
-      catch(error){serverConnected=false;setConnection('Offline mode: '+error.message,'disconnected');render();if(!silent)toast('Sync failed: '+error.message);return false;}
-    }
-    async function persist(){saveLocal();render();clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{if(!serverConnected){setConnection('Saved on this device. Press Sync to connect to Google.','disconnected');return;}try{setConnection('Saving changes...','syncing');await callServer('saveAppData',[data]);setConnection('All changes saved to Google Sheets','connected');}catch(error){serverConnected=false;setConnection('Saved locally; Google save failed: '+error.message,'disconnected');toast('Saved locally, but Google sync failed.');}},250);}
+      // Interface language. Tracker records keep their original values in either language.
+      const AR = {
+        'AKP - Omar Life Tracker': 'متابع عمر اليومي',
+        'Omar Life Tracker': 'متابع عمر اليومي',
+        'Build gently. Track clearly.': 'خدها خطوة خطوة، وتابع تقدّمك.',
+        Gemini: 'جيميني',
+        'Main navigation': 'التنقّل الرئيسي',
+        Today: 'النهارده',
+        Journal: 'اليوميات',
+        Calendar: 'التقويم',
+        Goals: 'الأهداف',
+        Progress: 'التقدّم',
+        Settings: 'الإعدادات',
+        'Welcome back 👋': 'أهلًا برجوعك 👋',
+        Sync: 'مزامنة',
+        '↻ Sync': '↻ مزامنة',
+        'Toggle theme': 'تغيير المظهر',
+        'AI Coach · Daily message': 'مدرّب الذكاء الاصطناعي · رسالة النهارده',
+        'A little note for you': 'رسالة صغيرة ليك',
+        "Let's start with one small step today.": 'خلّينا نبدأ النهارده بخطوة صغيرة.',
+        'Preparing your message…': 'بنجهّز رسالتك…',
+        "Today's Progress": 'تقدّم النهارده',
+        '0% Completed': 'أنجزت 0٪',
+        'Every step counts.': 'كل خطوة بتفرق.',
+        'Daily Check-in': 'متابعة يومك',
+        "One thing I'm proud of": 'حاجة أنا فخور بيها',
+        'Even a small win counts...': 'حتى لو كان إنجاز صغير…',
+        'Save check-in': 'احفظ المتابعة',
+        'Your Journal': 'يومياتك',
+        'Write honestly. Add a voice note if you prefer talking. Entries and audio are stored in your Google account after setup.':
+          'اكتب براحتك، ولو أسهل لك تتكلّم ضيف تسجيل صوتي. بعد الربط، يومياتك وتسجيلاتك بتتحفظ في حساب جوجل بتاعك.',
+        Title: 'العنوان',
+        'What is on your mind?': 'إيه اللي شاغل بالك؟',
+        Entry: 'اليومية',
+        'Write your thoughts, what happened today, what you learned...':
+          'اكتب أفكارك، إيه اللي حصل النهارده، وإيه اللي اتعلّمته…',
+        'How are you feeling?': 'حاسس بإيه؟',
+        Okay: 'عادي',
+        Happy: 'مبسوط',
+        Grateful: 'ممتن',
+        Stressed: 'متوتر',
+        Sad: 'زعلان',
+        Angry: 'متضايق',
+        Motivated: 'متحمّس',
+        'Voice recording': 'تسجيل صوتي',
+        '● Start recording': '● ابدأ التسجيل',
+        '■ Stop': '■ وقّف التسجيل',
+        'Upload audio': 'اختار ملف صوتي',
+        'Recording stays on this page until you save the entry.':
+          'التسجيل هيفضل في الصفحة دي لحد ما تحفظ اليومية.',
+        'Save journal entry': 'احفظ اليومية',
+        'AI Life Coach': 'مدرّب الذكاء الاصطناعي',
+        'A thoughtful review of your day, not a replacement for professional support.':
+          'مراجعة تساعدك تفكّر في يومك، مش بديل لمساعدة مختص.',
+        'What should the coach focus on?': 'تحب المدرّب يركّز على إيه؟',
+        'Balanced: kind but honest': 'متوازن: لطيف وصريح',
+        'Gentle and encouraging': 'لطيف ومشجّع',
+        'Direct and accountable': 'مباشر وعملي',
+        'Review my day': 'راجع يومي',
+        "The coach receives today's habits, prayer check-in, mood, and recent journal entries only when you request a review.":
+          'المدرّب بيستلم عادات النهارده والصلوات والمزاج وآخر اليوميات بس لما تطلب مراجعة.',
+        'Past entries': 'اليوميات السابقة',
+        'Your saved notes and audio links.': 'يومياتك المحفوظة وروابط التسجيلات.',
+        Refresh: 'حدّث',
+        'Choose a day to review the habits you completed.':
+          'اختار يوم علشان تشوف العادات اللي خلّصتها فيه.',
+        '＋ Add goal': '＋ ضيف هدف',
+        'Habits to celebrate': 'عادات ماشي فيها كويس',
+        'Good areas to focus on': 'عادات محتاجة تركيز',
+        'Last 7 days': 'آخر 7 أيام',
+        "Bars show each day's completion percentage.": 'كل عمود بيوضّح نسبة إنجاز اليوم.',
+        Preferences: 'تفضيلاتك',
+        'Your name': 'اسمك',
+        Theme: 'المظهر',
+        Light: 'فاتح',
+        Dark: 'داكن',
+        'Save settings': 'احفظ الإعدادات',
+        'Google connection': 'الاتصال بجوجل',
+        'The app stores tracker data in Google Sheets and audio files in Google Drive through Google Apps Script.':
+          'التطبيق بيحفظ بيانات المتابعة في جداول بيانات جوجل والتسجيلات في جوجل درايف عن طريق جوجل آبس سكريبت.',
+        'Checking connection...': 'بنتأكّد من الاتصال…',
+        'Sync now': 'زامن دلوقتي',
+        'Export backup': 'صدّر نسخة احتياطية',
+        'Import backup': 'استورد نسخة احتياطية',
+        'Keep the Gemini API key in Apps Script Properties, never in this HTML file.':
+          'احتفظ بمفتاح جيميني في إعدادات آبس سكريبت، مش في ملف التطبيق.',
+        'Habit settings': 'إعدادات العادات',
+        'Pause a habit without deleting its history.': 'وقّف عادة مؤقتًا من غير ما تمسح سجلّها.',
+        '＋ Add habit': '＋ ضيف عادة',
+        Close: 'اقفل',
+        Language: 'اللغة',
+        'App language': 'لغة التطبيق',
+        'Good morning': 'صباح الخير',
+        'Good afternoon': 'مساء الخير',
+        'Good evening': 'مساء الخير',
+        Greeting: '{0} يا {1}',
+        'Welcome title': 'رسالة صغيرة ليك يا {0}',
+        'You are building momentum.': 'أنت ماشي كويس وبتتقدّم.',
+        'Completed percent': 'أنجزت {0}',
+        'Habit count': 'خلّصت {0} من {1} عادة. {2}',
+        'Check-in count': 'النهارده: خلّصت {0} من {1} عادة',
+        'Prayer check-in': 'متابعة الصلاة',
+        'Prayer score': 'صلّيت {0} من 5 فروض',
+        'One prayer at a time': 'صلاة بصلاة',
+        Fajr: 'الفجر',
+        Dhuhr: 'الظهر',
+        Asr: 'العصر',
+        Maghrib: 'المغرب',
+        Isha: 'العشاء',
+        'Not Tracked': 'لسه ما سجّلتش',
+        'On Time': 'في وقتها',
+        Late: 'بعد وقتها',
+        Missed: 'فاتتني',
+        Bad: 'مش كويس',
+        Good: 'كويس',
+        Excellent: 'ممتاز',
+        Notes: 'ملاحظات',
+        'Save progress': 'احفظ التقدّم',
+        'Check-in saved': 'المتابعة اتحفظت',
+        'Habit updated': 'العادة اتحدّثت',
+        Sun: 'أحد',
+        Mon: 'اتنين',
+        Tue: 'تلات',
+        Wed: 'أربع',
+        Thu: 'خميس',
+        Fri: 'جمعة',
+        Sat: 'سبت',
+        'Day completion': '{0} • إنجاز {1}',
+        'No completed habits recorded.': 'مافيش عادات متسجّلة كمنجزة اليوم ده.',
+        'Goals count': 'حقّقت {0} من {1} هدف',
+        '＋ Progress': '＋ سجّل تقدّم',
+        Edit: 'عدّل',
+        Delete: 'امسح',
+        'Goal name?': 'اسم الهدف إيه؟',
+        'Target count?': 'عايز توصل لكام؟',
+        'Enter a valid target.': 'اكتب رقم صحيح أكبر من صفر.',
+        'Goal name': 'اسم الهدف',
+        Target: 'العدد المطلوب',
+        'Delete this goal?': 'تمسح الهدف ده؟',
+        '7-day average': 'متوسط 7 أيام',
+        'Active habits': 'العادات النشطة',
+        'No active habits.': 'مافيش عادات نشطة.',
+        'Habit name?': 'اسم العادة إيه؟',
+        'Category?': 'الفئة إيه؟',
+        'Frequency?': 'هتعملها كل قد إيه؟',
+        'Tracking unit?': 'هتسجّل التقدّم بإيه؟',
+        Personal: 'شخصي',
+        Quran: 'القرآن',
+        Dhikr: 'الذِكر',
+        'Qiyam Al-Layl': 'قيام الليل',
+        Work: 'الشغل',
+        Study: 'المذاكرة',
+        'English Development': 'تطوير الإنجليزي',
+        'Record Myself Speaking': 'أسجّل صوتي وأنا بتكلّم',
+        'Software Skills': 'مهارات البرمجة',
+        'Job Search': 'البحث عن شغل',
+        'LinkedIn Content': 'محتوى لينكدإن',
+        Reading: 'القراءة',
+        Exercise: 'التمرين',
+        Walking: 'المشي',
+        Diet: 'الأكل الصحي',
+        Water: 'شرب الميّه',
+        Sleep: 'النوم',
+        'Phone Control': 'تقليل استخدام الموبايل',
+        'Plan My Day': 'أخطّط ليومي',
+        'Organize Room / Workspace': 'أرتّب الأوضة أو مكان الشغل',
+        'Call an Old Friend': 'أكلّم صديق قديم',
+        'Call a Relative': 'أكلّم حد من العيلة',
+        'Call a relative': 'أكلّم حد من العيلة',
+        Deen: 'الدين',
+        'Study & Career': 'المذاكرة والشغل',
+        English: 'الإنجليزي',
+        Health: 'الصحة',
+        'Digital Discipline': 'تنظيم استخدام الأجهزة',
+        Organization: 'التنظيم',
+        Relationships: 'العلاقات',
+        Daily: 'كل يوم',
+        Weekly: 'كل أسبوع',
+        '2x Week': 'مرتين في الأسبوع',
+        '3x Week': '3 مرات في الأسبوع',
+        '4x Week': '4 مرات في الأسبوع',
+        '5x Week': '5 مرات في الأسبوع',
+        Hours: 'ساعات',
+        Minutes: 'دقايق',
+        Pages: 'صفحات',
+        Number: 'عدد',
+        Steps: 'خطوات',
+        Cups: 'أكواب',
+        'Yes/No': 'آه / لأ',
+        'Apply to jobs': 'أقدّم على وظائف',
+        'Google Apps Script URL is invalid.': 'رابط جوجل آبس سكريبت مش صحيح.',
+        'Could not reach Google Apps Script. Check deployment permissions and internet connection.':
+          'ماقدرناش نوصل لجوجل آبس سكريبت. اتأكّد من النت وإعدادات النشر.',
+        'Server returned HTTP {0}.': 'الخادم رجّع خطأ برقم {0}.',
+        'The server returned HTML instead of JSON. Redeploy the Apps Script for anyone access.':
+          'جوجل رجّعت صفحة بدل البيانات. راجع إعدادات إتاحة آبس سكريبت.',
+        'The server response is not valid JSON.': 'الرد اللي وصل من الخادم مش بصيغة جيسون صحيحة.',
+        'The server request failed.': 'الطلب للخادم ما تمّش.',
+        'Your latest changes could not be saved on this device.':
+          'آخر تغييراتك ما اتحفظتش على الجهاز ده.',
+        'Local changes are saved on this device only.': 'تغييراتك اتحفظت على الجهاز ده بس.',
+        'No Google connection. Tracker changes are saved on this device.':
+          'مفيش اتصال بجوجل. التغييرات بتتحفظ على الجهاز ده.',
+        'Local changes are on this device only. Sync downloads the Google copy and can replace them.':
+          'تغييراتك موجودة على الجهاز ده بس. المزامنة بتنزل نسخة جوجل، وممكن تستبدل التغييرات دي.',
+        'Continue?': 'تحب تكمّل؟',
+        'Connecting to Google...': 'بنتّصل بجوجل…',
+        'Sync paused because you made changes.': 'المزامنة وقفت علشان عدّلت بيانات أثناء التحميل.',
+        'Connected to Google Sheets and Drive': 'متّصل بـ جداول بيانات جوجل وجوجل درايف',
+        'Synced with Google': 'اتزامن مع جوجل',
+        'Offline mode: {0}': 'وضع عدم الاتصال: {0}',
+        'Sync failed: {0}': 'المزامنة ما تمّتش: {0}',
+        'Could not save on this device.': 'ماقدرناش نحفظ على الجهاز ده.',
+        'Saved on this device only. Sync downloads the Google copy.':
+          'اتحفظ على الجهاز ده بس. المزامنة بتنزل نسخة جوجل.',
+        'Saving changes...': 'بنحفظ التغييرات…',
+        'All changes saved to Google Sheets': 'كل التغييرات اتحفظت في جداول بيانات جوجل',
+        'Could not save on this device or Google.': 'ماقدرناش نحفظ على الجهاز أو على جوجل.',
+        'Saved locally; Google save failed: {0}':
+          'اتحفظ على الجهاز، لكن الحفظ على جوجل ما تمّش: {0}',
+        'Could not save changes.': 'ماقدرناش نحفظ التغييرات.',
+        'Saved locally, but Google sync failed.': 'اتحفظ على الجهاز، لكن المزامنة مع جوجل ما تمّتش.',
+        'Journal refreshed': 'اليوميات اتحدّثت',
+        'Could not refresh journal: {0}': 'ماقدرناش نحدّث اليوميات: {0}',
+        'Untitled entry': 'يومية من غير عنوان',
+        'Ask AI about this': 'اسأل الذكاء الاصطناعي عنها',
+        'Open voice recording in Google Drive ↗': 'افتح التسجيل في جوجل درايف ↗',
+        'No journal entries yet. Your first entry can start here.':
+          'لسه ما كتبتش يوميات. ممكن تبدأ من هنا.',
+        'Write something or record a voice note first.': 'اكتب حاجة أو سجّل رسالة صوتية الأول.',
+        'Voice notes need a Google connection to save. This audio is still in your draft.':
+          'حفظ التسجيل محتاج اتصال بجوجل. التسجيل لسه موجود في المسوّدة.',
+        'Saving...': 'بنحفظ…',
+        'Journal saved on this device only.': 'اليومية اتحفظت على الجهاز ده بس.',
+        'Could not save the journal on this device.': 'ماقدرناش نحفظ اليومية على الجهاز ده.',
+        'Could not save the journal. Your draft is still open.':
+          'ماقدرناش نحفظ اليومية. المسوّدة لسه مفتوحة.',
+        'Journal entry saved': 'اليومية اتحفظت',
+        'Save failed: {0}': 'الحفظ ما تمّش: {0}',
+        'Voice recording is not supported by this browser.':
+          'التسجيل الصوتي مش متاح على الجهاز ده.',
+        'Recording ready. Save the journal entry to upload it.':
+          'التسجيل جاهز. احفظ اليومية علشان يترفع.',
+        'Recording... speak naturally.': 'بنسجّل دلوقتي… اتكلّم براحتك.',
+        'Allow microphone access in the browser.': 'اسمح للتطبيق يستخدم الميكروفون.',
+        'Microphone unavailable.': 'الميكروفون مش متاح دلوقتي.',
+        'Choose a valid audio file.': 'اختار ملف صوتي صالح.',
+        'Maximum audio size is 12 MB.': 'أقصى حجم للملف الصوتي 12 ميجابايت.',
+        'Selected: {0}. Save the entry to upload it.':
+          'اخترت: {0}. احفظ اليومية علشان الملف يترفع.',
+        'Thinking...': 'لحظة، بنحضّر الرد…',
+        'AI error: {0}': 'خدمة الذكاء الاصطناعي ما ردّتش: {0}',
+        'Reviewing...': 'بنراجع يومك…',
+        'Your coach is reviewing the information you chose to share...':
+          'المدرّب بيراجع المعلومات اللي اخترت تشاركها…',
+        "Hi there. Let's start with one small step today.":
+          'أهلًا بيك. خلّينا نبدأ النهارده بخطوة صغيرة.',
+        'Daily message': 'رسالة النهارده',
+        'Default message': 'الرسالة الافتراضية',
+        'Invalid backup file.': 'ملف النسخة الاحتياطية مش صالح.',
+        'Backup imported': 'النسخة الاحتياطية اتستورِدت',
+        'Import failed: {0}': 'ماقدرناش نستورد النسخة: {0}',
+        'Settings saved': 'الإعدادات اتحفظت',
+      };
+      const EN = {
+        Greeting: '{0}, {1}',
+        'Welcome title': 'A little note for you, {0}',
+        'Completed percent': '{0} completed',
+        'Habit count': '{0} of {1} habits complete. {2}',
+        'Check-in count': 'Today: {0} of {1} habits completed',
+        'Prayer score': 'Prayed {0} of 5',
+        'Goals count': '{0} of {1} goals reached',
+        'Day completion': '{0} \u2022 {1} complete',
+      };
+      const LANG_KEY = LOCAL_KEY + ':languageChoice';
+      let chosenLang = '';
+      try {
+        chosenLang = localStorage.getItem(LANG_KEY) || '';
+      } catch (error) {}
+      let lang = 'ar',
+        staticLabels = [],
+        connectionView = null,
+        recordingView = null,
+        welcomeView = 'default';
+      const isArabic = () => lang === 'ar';
+      const t = (key, ...args) => {
+        const dict = isArabic() ? AR : EN;
+        const pattern = Object.hasOwn(dict, key) ? dict[key] : key;
+        return pattern.replace(/\{(\d+)\}/g, (match, i) =>
+          Number(i) < args.length ? isolateMixedValue(args[Number(i)]) : match,
+        );
+      };
+      // Keep user-supplied names and filenames from reordering Arabic punctuation.
+      function isolateMixedValue(value) {
+        const text = String(value);
+        return isArabic() && /[A-Za-z]/.test(text) ? '\u2068' + text + '\u2069' : text;
+      }
+      const num = (n) => String(n);
+      const percent = (n) =>
+        new Intl.NumberFormat(isArabic() ? 'ar-EG-u-nu-latn' : 'en-US', {
+          style: 'percent',
+          maximumFractionDigits: 0,
+        }).format(n / 100);
+      const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
+      const isoLabel = (value, includeYear = true) => {
+        if (!isoDatePattern.test(value || '')) return value || '';
+        const [year, month, day] = value.split('-').map(Number);
+        const options = { month: 'short', day: 'numeric' };
+        if (includeYear) options.year = 'numeric';
+        return new Date(year, month - 1, day, 12).toLocaleDateString(
+          isArabic() ? 'ar-EG-u-nu-latn' : 'en-US',
+          options,
+        );
+      };
+      const langName = (value) =>
+        isArabic() && value === 'Omar' ? 'عمر' : value || (isArabic() ? 'عمر' : 'Omar');
+      const decimal = (value) =>
+        String(value ?? '')
+          .replace(/[٠-٩۰-۹]/g, (x) => String(x.charCodeAt(0) & 15))
+          .replace(/٫/g, '.');
+      const genericError = (error) =>
+        error?.appKey
+          ? t(error.appKey, ...(error.appArgs || []))
+          : isArabic()
+            ? t('The server request failed.')
+            : error?.message || t('The server request failed.');
+      function localizedError(key, ...args) {
+        const e = new Error(t(key, ...args));
+        e.appKey = key;
+        e.appArgs = args;
+        return e;
+      }
+      function collectStaticLabels() {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const n = walker.currentNode;
+          if (n.parentElement.closest('script,style,#languageChoice')) continue;
+          const value = n.nodeValue;
+          const original = value.trim();
+          const key = original.replace(/\s+/g, ' ');
+          if (!Object.hasOwn(AR, key)) continue;
+          if (n.parentElement.tagName === 'OPTION' && !n.parentElement.hasAttribute('value'))
+            n.parentElement.value = key;
+          staticLabels.push(() => {
+            n.nodeValue = value.replace(original, t(key));
+          });
+        }
+        document.querySelectorAll('[title],[placeholder],[aria-label]').forEach((el) => {
+          for (const attr of ['title', 'placeholder', 'aria-label']) {
+            const key = el.getAttribute(attr);
+            if (key && Object.hasOwn(AR, key))
+              staticLabels.push(() => el.setAttribute(attr, t(key)));
+          }
+        });
+      }
+      function setLanguage(value, commit = false) {
+        lang = value === 'en' ? 'en' : 'ar';
+        if (commit) {
+          chosenLang = lang;
+          try {
+            localStorage.setItem(LANG_KEY, lang);
+          } catch (error) {}
+          data.settings.language = lang;
+          saveLocal();
+          $('languageChoice').hidden = true;
+          $('appSidebar').inert = false;
+          $('appMain').inert = false;
+        }
+        document.documentElement.lang = lang;
+        document.documentElement.dir = isArabic() ? 'rtl' : 'ltr';
+        document.title = t('AKP - Omar Life Tracker');
+        staticLabels.forEach((fn) => fn());
+        document
+          .querySelectorAll('#languageSwitch [data-language]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.language === lang)));
+        if (commit) {
+          // Only the Android wrapper handles this local request. On GitHub or from disk, there is no native view to update.
+          if (location.origin === 'https://appassets.androidplatform.net') {
+            fetch('/assets/language/' + lang, { cache: 'no-store' }).catch(() => {});
+          }
+          if (connectionView) setConnection(...connectionView);
+          if (recordingView) setRecordingStatus(...recordingView);
+          showWelcomeStatus();
+        }
+      }
+      function setRecordingStatus(key, ...args) {
+        recordingView = [key, ...args];
+        $('recordStatus').textContent = t(key, ...args);
+      }
+      function showWelcomeStatus() {
+        $('welcomeStatus').textContent = t(
+          welcomeView === 'remote'
+            ? 'Daily message'
+            : welcomeView === 'loading'
+              ? 'Preparing your message…'
+              : 'Default message',
+        );
+        if (welcomeView !== 'remote')
+          $('welcomeMessage').textContent = t("Hi there. Let's start with one small step today.");
+      }
 
-    function statsFor(date){const list=data.habits.filter(h=>h.active);const tr=data.tracking[date]||{};const done=list.filter(h=>tr[h.id]?.completed).length;return{list,done,pct:list.length?Math.round(done/list.length*100):0};}
-    function render(){
-      document.body.classList.toggle('dark',data.settings.theme==='dark');$('themeBtn').textContent=data.settings.theme==='dark'?'☀':'☾';$('themeSelect').value=data.settings.theme;$('nameInput').value=data.settings.name;
-      const now=new Date();$('dateText').textContent=now.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('greeting').textContent=`${now.getHours()<12?'Good morning':now.getHours()<18?'Good afternoon':'Good evening'}, ${data.settings.name||'Omar'} 👋`;$('welcomeTitle').textContent=`رسالة صغيرة ليك يا ${data.settings.name||'عمر'} 👋`;
-      renderToday();renderCalendar();renderGoals();renderProgress();renderHabitSettings();renderJournal();
-    }
-    function renderToday(){
-      const s=statsFor(DAY()),tr=data.tracking[DAY()]||{};$('heroPct').textContent=s.pct+'% Completed';$('heroSub').textContent=`${s.done} of ${s.list.length} habits complete. ${s.pct>=70?'You are building momentum.':'Every step counts.'}`;$('ring').style.setProperty('--p',s.pct+'%');$('ringText').textContent=s.pct+'%';$('heroBar').style.width=s.pct+'%';$('checkSummary').textContent=`Today: ${s.done} / ${s.list.length} habits completed`;$('proudInput').value=data.reviews[DAY()]?.proud||'';
-      const ps=data.prayers[DAY()]||{},names=['Fajr','Dhuhr','Asr','Maghrib','Isha'],score=names.filter(p=>['On Time','Late'].includes(ps[p])).length;
-      $('prayerCard').innerHTML=`<div class="entryHead"><div><h3 style="margin:0">Prayer check-in</h3><p class="muted">Prayer score: ${score}/5</p></div><span class="pill">One prayer at a time</span></div><div class="prayers" style="margin-top:12px">${names.map(p=>`<div class="prayer"><b>${p}</b><select data-prayer="${p}">${['Not Tracked','On Time','Late','Missed'].map(x=>`<option ${ps[p]===x?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')}</div>`;
-      $('prayerCard').querySelectorAll('[data-prayer]').forEach(select=>select.addEventListener('change',()=>setPrayer(select.dataset.prayer,select.value)));
-      const groups={};s.list.forEach(h=>(groups[h.category]??=[]).push(h));
-      $('habitGroups').innerHTML=Object.entries(groups).map(([cat,list])=>`<div class="sectionTitle">${esc(cat.toUpperCase())}</div><div class="card">${list.map(h=>{const x=tr[h.id]||{};return `<div class="habit"><button class="check ${x.completed?'done':''}" data-toggle-habit="${esc(h.id)}">✓</button><div class="grow" data-open-habit="${esc(h.id)}"><b class="${x.completed?'doneText':''}">${esc(h.name)}</b><small>${esc(h.frequency)}${x.value?' • '+esc(x.value)+' '+esc(h.unit):''}</small></div><span>›</span></div>`;}).join('')}</div>`).join('');
-      $('habitGroups').querySelectorAll('[data-toggle-habit]').forEach(btn=>btn.addEventListener('click',()=>toggleHabit(btn.dataset.toggleHabit)));$('habitGroups').querySelectorAll('[data-open-habit]').forEach(el=>el.addEventListener('click',()=>habitModal(el.dataset.openHabit)));
-      $('moods').innerHTML=[['Bad','😞'],['Okay','😐'],['Good','🙂'],['Excellent','🔥']].map(x=>`<button class="${data.reviews[DAY()]?.mood===x[0]?'on':''}" data-mood="${x[0]}">${x[1]}</button>`).join('');$('moods').querySelectorAll('[data-mood]').forEach(btn=>btn.addEventListener('click',()=>setMood(btn.dataset.mood)));
-    }
-    function toggleHabit(id){const d=DAY();data.tracking[d]??={};data.tracking[d][id]={...(data.tracking[d][id]||{}),completed:!data.tracking[d][id]?.completed,loggedAt:new Date().toISOString()};persist();}
-    function setPrayer(name,value){data.prayers[DAY()]??={};data.prayers[DAY()][name]=value;persist();}
-    function setMood(mood){data.reviews[DAY()]={...(data.reviews[DAY()]||{}),mood};persist();}
-    function saveProud(){data.reviews[DAY()]={...(data.reviews[DAY()]||{}),proud:$('proudInput').value};persist();toast('Check-in saved');}
-    function habitModal(id){const h=data.habits.find(x=>x.id===id);if(!h)return;const x=data.tracking[DAY()]?.[id]||{};$('modalTitle').textContent=h.name;$('modalBody').innerHTML=`<form class="form" id="habitProgressForm"><label>${esc(h.unit)}<input name="value" type="number" step="any" value="${esc(x.value||'')}"></label><label>Notes<textarea name="note">${esc(x.note||'')}</textarea></label><button class="primary">Save progress</button></form>`;$('modal').classList.add('open');$('habitProgressForm').addEventListener('submit',event=>saveHabit(event,id));}
-    function saveHabit(event,id){event.preventDefault();const form=new FormData(event.currentTarget);data.tracking[DAY()]??={};data.tracking[DAY()][id]={...(data.tracking[DAY()][id]||{}),completed:true,value:form.get('value'),note:form.get('note'),loggedAt:new Date().toISOString()};closeModal();persist();toast('Habit updated');}
-    function closeModal(){$('modal').classList.remove('open');}
+      const PENDING_KEY = LOCAL_KEY + ':localChanges';
+      let localRevision = 0,
+        localPending = false,
+        localStorageFailed = false;
+      try {
+        localPending = localStorage.getItem(PENDING_KEY) === '1';
+      } catch (error) {}
+      function noteLocalChange() {
+        localRevision++;
+        localPending = true;
+        try {
+          localStorage.setItem(PENDING_KEY, '1');
+        } catch (error) {}
+      }
+      function clearLocalChanges(version) {
+        if (version !== localRevision) return;
+        localPending = false;
+        try {
+          localStorage.removeItem(PENDING_KEY);
+        } catch (error) {}
+      }
+      const $ = (id) => document.getElementById(id);
+      const localDate = (d) => {
+        const x = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+        return x.toISOString().slice(0, 10);
+      };
+      const DAY = () => localDate(new Date());
+      const esc = (value) =>
+        String(value ?? '').replace(
+          /[&<>"']/g,
+          (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
+        );
 
-    function renderCalendar(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const labels=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="calendarHead">${x}</div>`).join('');$('calendarGrid').innerHTML=labels+Array.from({length:first},()=>'<span></span>').join('')+Array.from({length:days},(_,i)=>{const d=`${y}-${String(m+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`,s=statsFor(d);return `<button class="day ${s.pct>=70?'good':s.pct>0?'mid':''}" data-date="${d}">${i+1}</button>`;}).join('');$('calendarGrid').querySelectorAll('[data-date]').forEach(btn=>btn.addEventListener('click',()=>dayReview(btn.dataset.date)));}
-    function dayReview(date){const tr=data.tracking[date]||{},items=data.habits.filter(h=>tr[h.id]?.completed);$('dayReview').innerHTML=`<div class="entry"><b>${esc(date)} - ${statsFor(date).pct}% complete</b>${items.length?items.map(h=>`<p>✓ ${esc(h.name)}${tr[h.id].value?` (${esc(tr[h.id].value)} ${esc(h.unit)})`:''}</p>`).join(''):'<p class="muted">No completed habits recorded.</p>'}</div>`;}
-    function renderGoals(){$('goalSummary').textContent=`${data.goals.filter(g=>Number(g.value)>=Number(g.target)).length} of ${data.goals.length} goals reached`;$('goalsGrid').innerHTML=data.goals.map(g=>`<div class="card"><div class="entryHead"><b>${esc(g.name)}</b><span>${Number(g.value)||0}/${Number(g.target)||0}</span></div><div class="bar"><i style="width:${Math.min(100,(Number(g.value)||0)/Math.max(1,Number(g.target)||1)*100)}%"></i></div><div class="actions" style="margin-top:13px"><button class="secondary" data-goal-plus="${g.id}">＋ Progress</button><button class="secondary" data-goal-edit="${g.id}">Edit</button><button class="danger" data-goal-delete="${g.id}">Delete</button></div></div>`).join('');$('goalsGrid').querySelectorAll('[data-goal-plus]').forEach(b=>b.addEventListener('click',()=>goalPlus(Number(b.dataset.goalPlus))));$('goalsGrid').querySelectorAll('[data-goal-edit]').forEach(b=>b.addEventListener('click',()=>editGoal(Number(b.dataset.goalEdit))));$('goalsGrid').querySelectorAll('[data-goal-delete]').forEach(b=>b.addEventListener('click',()=>deleteGoal(Number(b.dataset.goalDelete))));}
-    function goalPlus(id){data.goals=data.goals.map(g=>g.id===id?{...g,value:Math.min(Number(g.target)||1,(Number(g.value)||0)+1)}:g);persist();}
-    function addGoal(){const name=prompt('Goal name?');if(!name?.trim())return;const target=Number(prompt('Target count?',5));if(!Number.isFinite(target)||target<1)return toast('Enter a valid target.');data.goals.push({id:Date.now(),name:name.trim(),value:0,target});persist();}
-    function editGoal(id){const g=data.goals.find(x=>x.id===id);if(!g)return;const name=prompt('Goal name',g.name);if(!name?.trim())return;const target=Number(prompt('Target',g.target));if(!Number.isFinite(target)||target<1)return toast('Enter a valid target.');g.name=name.trim();g.target=target;g.value=Math.min(Number(g.value)||0,target);persist();}
-    function deleteGoal(id){if(!confirm('Delete this goal?'))return;data.goals=data.goals.filter(g=>g.id!==id);persist();}
-    function renderProgress(){const p=statsFor(DAY()).pct,dates=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return localDate(d);}),avg=Math.round(dates.reduce((sum,d)=>sum+statsFor(d).pct,0)/7);$('kpis').innerHTML=[['Today',p],['7-day average',avg],['Active habits',data.habits.filter(h=>h.active).length]].map(x=>`<div class="card kpi"><p>${x[0]}</p><h2>${x[1]}${x[0].includes('habits')?'':'%'}</h2>${!x[0].includes('habits')?`<div class="bar"><i style="width:${x[1]}%"></i></div>`:''}</div>`).join('');const score=h=>dates.filter(d=>data.tracking[d]?.[h.id]?.completed).length,rank=[...data.habits.filter(h=>h.active)].sort((a,b)=>score(b)-score(a));$('topHabits').innerHTML=rank.slice(0,4).map(h=>`<div class="settingsRow"><span>${esc(h.name)}</span><b>${score(h)}/7</b></div>`).join('')||'<p class="muted">No active habits.</p>';$('focusHabits').innerHTML=rank.slice(-4).reverse().map(h=>`<div class="settingsRow"><span>${esc(h.name)}</span><span class="muted">${score(h)}/7</span></div>`).join('')||'<p class="muted">No active habits.</p>';$('weekChart').innerHTML=dates.map(d=>`<i title="${d}: ${statsFor(d).pct}%" style="height:${Math.max(5,statsFor(d).pct)}%"></i>`).join('');}
-    function renderHabitSettings(){$('habitSettings').innerHTML=data.habits.map(h=>`<label class="settingsRow"><span><b>${esc(h.name)}</b><small class="muted" style="display:block">${esc(h.category)} · ${esc(h.frequency)}</small></span><input style="width:auto" type="checkbox" data-active-habit="${esc(h.id)}" ${h.active?'checked':''}></label>`).join('');$('habitSettings').querySelectorAll('[data-active-habit]').forEach(input=>input.addEventListener('change',()=>toggleActive(input.dataset.activeHabit)));}
-    function toggleActive(id){data.habits=data.habits.map(h=>h.id===id?{...h,active:!h.active}:h);persist();}
-    function addHabit(){const name=prompt('Habit name?');if(!name?.trim())return;const category=(prompt('Category?','Personal')||'Personal').trim(),frequency=(prompt('Frequency?','Daily')||'Daily').trim(),unit=(prompt('Tracking unit?','Yes/No')||'Yes/No').trim();data.habits.push({id:'custom_'+Date.now(),name:name.trim(),category,frequency,unit,active:true});persist();}
+      const defaultHabits = [
+        ['quran', 'Quran', 'Deen', 'Daily', 'Pages'],
+        ['dhikr', 'Dhikr', 'Deen', 'Daily', 'Yes/No'],
+        ['qiyam', 'Qiyam Al-Layl', 'Deen', '3x Week', 'Yes/No'],
+        ['work', 'Work', 'Work', 'Daily', 'Hours'],
+        ['study', 'Study', 'Study & Career', '5x Week', 'Minutes'],
+        ['english', 'English Development', 'English', '5x Week', 'Minutes'],
+        ['video', 'Record Myself Speaking', 'English', '2x Week', 'Minutes'],
+        ['software', 'Software Skills', 'Study & Career', '3x Week', 'Minutes'],
+        ['jobs', 'Job Search', 'Study & Career', '3x Week', 'Number'],
+        ['linkedin', 'LinkedIn Content', 'Study & Career', '2x Week', 'Number'],
+        ['reading', 'Reading', 'Study & Career', '3x Week', 'Pages'],
+        ['exercise', 'Exercise', 'Health', '4x Week', 'Minutes'],
+        ['walking', 'Walking', 'Health', 'Daily', 'Steps'],
+        ['diet', 'Diet', 'Health', 'Daily', 'Yes/No'],
+        ['water', 'Water', 'Health', 'Daily', 'Cups'],
+        ['sleep', 'Sleep', 'Health', 'Daily', 'Hours'],
+        ['phone', 'Phone Control', 'Digital Discipline', 'Daily', 'Hours'],
+        ['plan', 'Plan My Day', 'Organization', 'Daily', 'Yes/No'],
+        ['room', 'Organize Room / Workspace', 'Organization', 'Weekly', 'Yes/No'],
+        ['friend', 'Call an Old Friend', 'Relationships', 'Weekly', 'Yes/No'],
+        ['relative', 'Call a Relative', 'Relationships', 'Weekly', 'Yes/No'],
+      ];
+      const initial = () => ({
+        habits: defaultHabits.map((x) => ({
+          id: x[0],
+          name: x[1],
+          category: x[2],
+          frequency: x[3],
+          unit: x[4],
+          active: true,
+        })),
+        tracking: {},
+        prayers: {},
+        goals: [
+          { id: 1, name: 'Exercise', value: 0, target: 4 },
+          { id: 2, name: 'Study', value: 0, target: 5 },
+          { id: 3, name: 'English', value: 0, target: 5 },
+          { id: 4, name: 'Apply to jobs', value: 0, target: 3 },
+          { id: 5, name: 'Call a relative', value: 0, target: 1 },
+        ],
+        reviews: {},
+        journal: [],
+        settings: { name: 'Omar', theme: 'light', language: 'ar' },
+      });
 
-    async function loadJournal(silent=false){try{const result=await callServer('getJournalEntries');data.journal=Array.isArray(result)?result:Array.isArray(result?.entries)?result.entries:[];saveLocal();renderJournal();if(!silent)toast('Journal refreshed');}catch(error){if(!silent)toast('Could not refresh journal: '+error.message);throw error;}}
-    function renderJournal(){$('journalEntries').innerHTML=data.journal.length?[...data.journal].reverse().map(entry=>`<article class="entry"><div class="entryHead"><div><b>${esc(entry.title||'Untitled entry')}</b><div class="muted small">${esc(entry.date||'')} · ${esc(entry.mood||'')}</div></div><button class="secondary small" data-coach-entry="${esc(entry.id)}">Ask AI about this</button></div><p>${esc(entry.text||'')}</p>${entry.audioUrl?`<a href="${esc(entry.audioUrl)}" target="_blank" rel="noopener noreferrer">Open voice recording in Google Drive ↗</a>`:''}</article>`).join(''):'<div class="empty muted">No journal entries yet. Your first entry can start here.</div>';$('journalEntries').querySelectorAll('[data-coach-entry]').forEach(btn=>btn.addEventListener('click',()=>askCoachForEntry(btn.dataset.coachEntry)));}
-    function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}
-    function audioExtension(type=''){if(type.includes('mp4'))return'm4a';if(type.includes('ogg'))return'ogg';if(type.includes('mpeg'))return'mp3';return'webm';}
-    async function saveJournalEntry(event){event.preventDefault();const title=$('journalTitle').value.trim(),text=$('journalText').value.trim();if(!text&&!recordedBlob)return toast('Write something or record a voice note first.');const btn=event.submitter||event.currentTarget.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Saving...';try{let audio=null;if(recordedBlob){const mimeType=recordedBlob.type||'audio/webm';audio={dataUrl:await blobToDataUrl(recordedBlob),filename:`voice-note-${Date.now()}.${audioExtension(mimeType)}`,mimeType};}const entry={id:'j_'+Date.now(),title,date:DAY(),createdAt:new Date().toISOString(),text,mood:$('journalMood').value,audio};if(serverConnected){const saved=await callServer('saveJournalEntry',[entry]);data.journal.push(saved?.entry||{...entry,audio:null});}else{data.journal.push({...entry,audio:null});}saveLocal();$('journalTitle').value='';$('journalText').value='';clearAudio();renderJournal();toast(serverConnected?'Journal entry saved':'Journal saved locally. Sync to upload.');}catch(error){toast('Save failed: '+error.message);}finally{btn.disabled=false;btn.textContent='Save journal entry';}}
-    function clearAudio(){recordedBlob=null;const preview=$('audioPreview');if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);preview.removeAttribute('src');preview.removeAttribute('data-object-url');preview.style.display='none';$('audioUpload').value='';$('recordStatus').textContent='Recording stays on this page until you save the entry.';}
-    async function startRecording(){try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('Voice recording is not supported by this browser.');const stream=await navigator.mediaDevices.getUserMedia({audio:true});recording=[];const types=['audio/webm;codecs=opus','audio/webm','audio/mp4'];const mimeType=types.find(type=>MediaRecorder.isTypeSupported(type));recorder=mimeType?new MediaRecorder(stream,{mimeType}):new MediaRecorder(stream);recorder.ondataavailable=event=>{if(event.data?.size)recording.push(event.data);};recorder.onstop=()=>{recordedBlob=new Blob(recording,{type:recorder.mimeType||mimeType||'audio/webm'});setAudioPreview(recordedBlob);$('recordStatus').textContent='Recording ready. Save the journal entry to upload it.';stream.getTracks().forEach(track=>track.stop());};recorder.start();$('recordBtn').disabled=true;$('stopBtn').disabled=false;$('recordStatus').textContent='Recording... speak naturally.';}catch(error){toast(error.name==='NotAllowedError'?'Allow microphone access in the browser.':error.message);}}
-    function stopRecording(){if(recorder&&recorder.state!=='inactive')recorder.stop();$('recordBtn').disabled=false;$('stopBtn').disabled=true;}
-    function setAudioPreview(blob){const preview=$('audioPreview');if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);const url=URL.createObjectURL(blob);preview.src=url;preview.dataset.objectUrl=url;preview.style.display='block';}
-    function uploadAudio(event){const file=event.target.files?.[0];if(!file)return;if(!file.type.startsWith('audio/')){event.target.value='';return toast('Choose a valid audio file.');}if(file.size>12*1024*1024){event.target.value='';return toast('Maximum audio size is 12 MB.');}recordedBlob=file;setAudioPreview(file);$('recordStatus').textContent=`Selected: ${file.name}. Save the entry to upload it.`;}
-    function coachContext(){return{date:DAY(),stats:statsFor(DAY()),tracking:data.tracking[DAY()]||{},prayers:data.prayers[DAY()]||{},review:data.reviews[DAY()]||{},recentEntries:data.journal.slice(-5).map(e=>({date:e.date,title:e.title,text:e.text,mood:e.mood}))};}
-    async function askCoachForEntry(id){const entry=data.journal.find(x=>String(x.id)===String(id));if(!entry)return;showView('journal');$('coachResult').style.display='block';$('coachResult').textContent='Thinking...';try{$('coachResult').textContent=await callServer('askGemini',[{tone:$('coachTone').value,entry,context:coachContext()}]);}catch(error){$('coachResult').textContent='AI error: '+error.message;}}
-    async function reviewDay(){const btn=$('coachBtn');btn.disabled=true;btn.textContent='Reviewing...';$('coachResult').style.display='block';$('coachResult').textContent='Your coach is reviewing the information you chose to share...';try{$('coachResult').textContent=await callServer('askGemini',[{tone:$('coachTone').value,context:coachContext()}]);}catch(error){$('coachResult').textContent='AI error: '+error.message;}finally{btn.disabled=false;btn.textContent='Review my day';}}
-    async function loadWelcomeMessage(){const message=$('welcomeMessage'),status=$('welcomeStatus');message.textContent='أهلًا بيك 👋 خلّينا نبدأ بخطوة صغيرة ونبني عليها.';status.textContent='بيجهّز رسالتك...';try{const result=await callServer('getDailyWelcome',[coachContext()]);if(result?.message)message.textContent=result.message;status.textContent='رسالة اليوم';}catch(error){status.textContent='الرسالة الافتراضية';console.warn('Welcome message error:',error);}}
+      let data = initial();
+      let recorder = null;
+      let recording = [];
+      let recordedBlob = null;
+      let serverConnected = false;
+      let saveTimer = null;
 
-    function showView(id){document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===id));document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id===id));if(id==='journal'&&serverConnected)loadJournal(true).catch(()=>{});window.scrollTo({top:0,behavior:'smooth'});}
-    function exportBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`AKP_Backup_${DAY()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);}
-    function importBackup(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=async()=>{try{const parsed=JSON.parse(reader.result);if(!parsed.habits||!parsed.tracking)throw new Error('Invalid backup file.');data=mergeData(parsed);await persist();toast('Backup imported');}catch(error){toast('Import failed: '+error.message);}finally{event.target.value='';}};reader.readAsText(file);}
+      function toast(text) {
+        const box = $('toast');
+        box.textContent = text;
+        box.style.display = 'block';
+        clearTimeout(box._timer);
+        box._timer = setTimeout(() => (box.style.display = 'none'), 3200);
+      }
+      function mergeData(source) {
+        const defaults = initial();
+        const s = source && typeof source === 'object' ? source : {};
+        return {
+          ...defaults,
+          ...s,
+          habits: Array.isArray(s.habits) ? s.habits : defaults.habits,
+          goals: Array.isArray(s.goals) ? s.goals : defaults.goals,
+          journal: Array.isArray(s.journal) ? s.journal : [],
+          tracking: s.tracking && typeof s.tracking === 'object' ? s.tracking : {},
+          prayers: s.prayers && typeof s.prayers === 'object' ? s.prayers : {},
+          reviews: s.reviews && typeof s.reviews === 'object' ? s.reviews : {},
+          settings: {
+            ...defaults.settings,
+            ...(s.settings || {}),
+            language: chosenLang || (s.settings?.language === 'en' ? 'en' : 'ar'),
+          },
+        };
+      }
+      function saveLocal() {
+        try {
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+          localStorageFailed = false;
+          return true;
+        } catch (error) {
+          localStorageFailed = true;
+          console.warn('Local save failed', error);
+          return false;
+        }
+      }
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(LOCAL_KEY);
+          if (!raw) return false;
+          data = mergeData(JSON.parse(raw));
+          return true;
+        } catch (error) {
+          console.warn('Local load failed', error);
+          return false;
+        }
+      }
 
-    function bindEvents(){
-      document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>showView(button.dataset.view)));
-      $('saveProudBtn').addEventListener('click',saveProud);$('closeModalBtn').addEventListener('click',closeModal);$('modal').addEventListener('click',event=>{if(event.target===$('modal'))closeModal();});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal();});
-      $('addGoalBtn').addEventListener('click',addGoal);$('addHabitBtn').addEventListener('click',addHabit);$('refreshJournalBtn').addEventListener('click',()=>loadJournal(false).catch(()=>{}));$('journalForm').addEventListener('submit',saveJournalEntry);$('recordBtn').addEventListener('click',startRecording);$('stopBtn').addEventListener('click',stopRecording);$('audioUpload').addEventListener('change',uploadAudio);$('coachBtn').addEventListener('click',reviewDay);
-      $('themeBtn').addEventListener('click',()=>{data.settings.theme=data.settings.theme==='dark'?'light':'dark';persist();});$('saveSettingsBtn').addEventListener('click',()=>{data.settings.name=$('nameInput').value.trim()||'Omar';data.settings.theme=$('themeSelect').value;persist();toast('Settings saved');});$('syncBtn').addEventListener('click',()=>syncFromServer(false));$('syncBtn2').addEventListener('click',()=>syncFromServer(false));$('exportBtn').addEventListener('click',exportBackup);$('importFile').addEventListener('change',importBackup);
-    }
-    async function initializeApp(){loadLocal();bindEvents();render();const connected=await syncFromServer(true);if(!connected)setConnection('Offline mode: data will be saved on this device.','disconnected');await loadWelcomeMessage();}
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeApp);else initializeApp();
-  </script>
-</body>
+      // Existing Apps Script interface; keep request names and payloads unchanged.
+      async function callServer(fn, args = []) {
+        if (!GOOGLE_API_URL.startsWith('https://script.google.com/macros/s/'))
+          throw localizedError('Google Apps Script URL is invalid.');
+        let response;
+        const controller = new AbortController(),
+          timeout = setTimeout(() => controller.abort(), 15000);
+        let text;
+        try {
+          response = await fetch(GOOGLE_API_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ fn, args }),
+            signal: controller.signal,
+          });
+          text = await response.text();
+        } catch (error) {
+          throw localizedError(
+            'Could not reach Google Apps Script. Check deployment permissions and internet connection.',
+          );
+        } finally {
+          clearTimeout(timeout);
+        }
+        if (!response.ok) throw localizedError('Server returned HTTP {0}.', response.status);
+        let payload;
+        try {
+          payload = JSON.parse(text);
+        } catch (error) {
+          console.error('Non-JSON response:', text);
+          throw localizedError(
+            text.includes('<html')
+              ? 'The server returned HTML instead of JSON. Redeploy the Apps Script for anyone access.'
+              : 'The server response is not valid JSON.',
+          );
+        }
+        if (!payload || payload.success !== true)
+          throw isArabic()
+            ? localizedError('The server request failed.')
+            : new Error(payload?.error || payload?.message || 'The server request failed.');
+        return payload.result;
+      }
+
+      function setConnection(key, state, detail) {
+        connectionView = [key, state, detail];
+        const el = $('connectionStatus');
+        if (!el) return;
+        el.textContent = detail ? t(key, genericError(detail)) : t(key);
+        el.className = 'settingsRow ' + state;
+        const banner = $('appOfflineBanner');
+        banner.style.display = state === 'disconnected' ? 'block' : 'none';
+        if (state === 'disconnected')
+          banner.textContent = t(
+            localStorageFailed
+              ? 'Your latest changes could not be saved on this device.'
+              : localPending
+                ? 'Local changes are saved on this device only.'
+                : 'No Google connection. Tracker changes are saved on this device.',
+          );
+      }
+      async function syncFromServer(silent = false) {
+        if (localPending) {
+          const message =
+            'Local changes are on this device only. Sync downloads the Google copy and can replace them.';
+          if (silent || !confirm(t(message) + ' ' + t('Continue?'))) {
+            setConnection(message, 'disconnected');
+            return false;
+          }
+        }
+        const revision = localRevision;
+        setConnection('Connecting to Google...', 'syncing');
+        try {
+          const result = await callServer('getAppData');
+          if (revision !== localRevision) {
+            setConnection('Sync paused because you made changes.', 'disconnected');
+            return false;
+          }
+          data = mergeData(result?.data || result);
+          serverConnected = true;
+          if (saveLocal()) clearLocalChanges(revision);
+          render();
+          setConnection('Connected to Google Sheets and Drive', 'connected');
+          try {
+            await loadJournal(true);
+          } catch (error) {
+            console.warn(error);
+          }
+          if (!silent) toast('Synced with Google');
+          return true;
+        } catch (error) {
+          serverConnected = false;
+          setConnection('Offline mode: {0}', 'disconnected', error);
+          render();
+          if (!silent) toast(t('Sync failed: {0}', genericError(error)));
+          return false;
+        }
+      }
+      async function persist() {
+        noteLocalChange();
+        saveLocal();
+        render();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(async () => {
+          if (!serverConnected) {
+            setConnection(
+              localStorageFailed
+                ? 'Could not save on this device.'
+                : 'Saved on this device only. Sync downloads the Google copy.',
+              'disconnected',
+            );
+            return;
+          }
+          const revision = localRevision;
+          try {
+            setConnection('Saving changes...', 'syncing');
+            await callServer('saveAppData', [data]);
+            clearLocalChanges(revision);
+            setConnection('All changes saved to Google Sheets', 'connected');
+          } catch (error) {
+            serverConnected = false;
+            setConnection(
+              localStorageFailed
+                ? 'Could not save on this device or Google.'
+                : 'Saved locally; Google save failed: {0}',
+              'disconnected',
+              error,
+            );
+            toast(
+              localStorageFailed
+                ? 'Could not save changes.'
+                : 'Saved locally, but Google sync failed.',
+            );
+          }
+        }, 250);
+      }
+
+      // Dashboard and the original tracker views.
+      function statsFor(date) {
+        const list = data.habits.filter((h) => h.active);
+        const tr = data.tracking[date] || {};
+        const done = list.filter((h) => tr[h.id]?.completed).length;
+        return { list, done, pct: list.length ? Math.round((done / list.length) * 100) : 0 };
+      }
+      function render() {
+        document.body.classList.toggle('dark', data.settings.theme === 'dark');
+        $('themeBtn').textContent = data.settings.theme === 'dark' ? '☀' : '☾';
+        $('themeSelect').value = data.settings.theme;
+        $('nameInput').value = data.settings.name;
+        const now = new Date();
+        $('dateText').textContent = now.toLocaleDateString(
+          isArabic() ? 'ar-EG-u-nu-latn' : 'en-US',
+          { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' },
+        );
+        $('greeting').textContent = t(
+          'Greeting',
+          t(
+            now.getHours() < 12
+              ? 'Good morning'
+              : now.getHours() < 18
+                ? 'Good afternoon'
+                : 'Good evening',
+          ),
+          langName(data.settings.name),
+        );
+        $('welcomeTitle').textContent = t('Welcome title', langName(data.settings.name));
+        renderToday();
+        renderCalendar();
+        renderGoals();
+        renderProgress();
+        renderHabitSettings();
+        renderJournal();
+        renderWeek();
+      }
+      function renderToday() {
+        const s = statsFor(DAY()),
+          tr = data.tracking[DAY()] || {};
+        $('heroPct').textContent = t('Completed percent', percent(s.pct));
+        $('heroSub').textContent = t(
+          'Habit count',
+          num(s.done),
+          num(s.list.length),
+          t(s.pct >= 70 ? 'You are building momentum.' : 'Every step counts.'),
+        );
+        $('ring').style.setProperty('--p', s.pct + '%');
+        $('ringText').textContent = percent(s.pct);
+        $('heroBar').style.width = s.pct + '%';
+        $('checkSummary').textContent = t('Check-in count', num(s.done), num(s.list.length));
+        $('proudInput').value = data.reviews[DAY()]?.proud || '';
+        const ps = data.prayers[DAY()] || {},
+          names = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'],
+          score = names.filter((p) => ['On Time', 'Late'].includes(ps[p])).length;
+        $('prayerCard').innerHTML =
+          `<div class="entryHead"><div><h3 style="margin:0">${esc(t('Prayer check-in'))}</h3><p class="muted">${esc(t('Prayer score', num(score)))}</p></div><span class="pill">${esc(t('One prayer at a time'))}</span></div><div class="prayers space-before-md">${names.map((p) => `<div class="prayer"><b>${esc(t(p))}</b><select data-prayer="${p}" aria-label="${esc(t(p))}">${['Not Tracked', 'On Time', 'Late', 'Missed'].map((x) => `<option value="${esc(x)}" ${ps[p] === x ? 'selected' : ''}>${esc(t(x))}</option>`).join('')}</select></div>`).join('')}</div>`;
+        $('prayerCard')
+          .querySelectorAll('[data-prayer]')
+          .forEach((select) =>
+            select.addEventListener('change', () => setPrayer(select.dataset.prayer, select.value)),
+          );
+        const groups = {};
+        s.list.forEach((h) => (groups[h.category] ??= []).push(h));
+        $('habitGroups').innerHTML = Object.entries(groups)
+          .map(
+            ([cat, list]) =>
+              `<div class="sectionTitle">${esc(isArabic() ? t(cat) : cat.toUpperCase())}</div><div class="card">${list
+                .map((h) => {
+                  const x = tr[h.id] || {};
+                  return `<div class="habit"><button class="check ${x.completed ? 'done' : ''}" data-toggle-habit="${esc(h.id)}" aria-label="${esc(t(h.name))}" aria-pressed="${Boolean(x.completed)}">✓</button><div class="grow" data-open-habit="${esc(h.id)}"><b class="${x.completed ? 'doneText' : ''}">${esc(t(h.name))}</b><small>${esc(t(h.frequency))}${x.value ? ' • ' + esc(x.value) + ' ' + esc(t(h.unit)) : ''}</small></div><span aria-hidden="true">${isArabic() ? '‹' : '›'}</span></div>`;
+                })
+                .join('')}</div>`,
+          )
+          .join('');
+        $('habitGroups')
+          .querySelectorAll('[data-toggle-habit]')
+          .forEach((btn) =>
+            btn.addEventListener('click', () => toggleHabit(btn.dataset.toggleHabit)),
+          );
+        $('habitGroups')
+          .querySelectorAll('[data-open-habit]')
+          .forEach((el) => el.addEventListener('click', () => habitModal(el.dataset.openHabit)));
+        $('moods').innerHTML = [
+          ['Bad', '😞'],
+          ['Okay', '😐'],
+          ['Good', '🙂'],
+          ['Excellent', '🔥'],
+        ]
+          .map(
+            (x) =>
+              `<button class="${data.reviews[DAY()]?.mood === x[0] ? 'on' : ''}" data-mood="${x[0]}" aria-pressed="${data.reviews[DAY()]?.mood === x[0]}" aria-label="${esc(t(x[0]))}"><span aria-hidden="true">${x[1]}</span> ${esc(t(x[0]))}</button>`,
+          )
+          .join('');
+        $('moods')
+          .querySelectorAll('[data-mood]')
+          .forEach((btn) => btn.addEventListener('click', () => setMood(btn.dataset.mood)));
+      }
+      function toggleHabit(id) {
+        const d = DAY();
+        data.tracking[d] ??= {};
+        data.tracking[d][id] = {
+          ...(data.tracking[d][id] || {}),
+          completed: !data.tracking[d][id]?.completed,
+          loggedAt: new Date().toISOString(),
+        };
+        persist();
+      }
+      function setPrayer(name, value) {
+        data.prayers[DAY()] ??= {};
+        data.prayers[DAY()][name] = value;
+        persist();
+      }
+      function setMood(mood) {
+        data.reviews[DAY()] = { ...(data.reviews[DAY()] || {}), mood };
+        persist();
+      }
+      function saveProud() {
+        data.reviews[DAY()] = { ...(data.reviews[DAY()] || {}), proud: $('proudInput').value };
+        persist();
+        toast(t('Check-in saved'));
+      }
+      function habitModal(id) {
+        const h = data.habits.find((x) => x.id === id);
+        if (!h) return;
+        const x = data.tracking[DAY()]?.[id] || {};
+        $('modalTitle').textContent = t(h.name);
+        $('modalBody').innerHTML =
+          `<form class="form" id="habitProgressForm"><label>${esc(t(h.unit))}<input name="value" type="number" step="any" value="${esc(x.value || '')}"></label><label>${esc(t('Notes'))}<textarea name="note">${esc(x.note || '')}</textarea></label><button class="primary">${esc(t('Save progress'))}</button></form>`;
+        $('modal').classList.add('open');
+        $('habitProgressForm').addEventListener('submit', (event) => saveHabit(event, id));
+      }
+      function saveHabit(event, id) {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        data.tracking[DAY()] ??= {};
+        data.tracking[DAY()][id] = {
+          ...(data.tracking[DAY()][id] || {}),
+          completed: true,
+          value: form.get('value'),
+          note: form.get('note'),
+          loggedAt: new Date().toISOString(),
+        };
+        closeModal();
+        persist();
+        toast(t('Habit updated'));
+      }
+      function closeModal() {
+        $('modal').classList.remove('open');
+      }
+
+      function renderCalendar() {
+        const now = new Date(),
+          y = now.getFullYear(),
+          m = now.getMonth(),
+          first = new Date(y, m, 1).getDay(),
+          days = new Date(y, m + 1, 0).getDate();
+        const labels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+          .map((x) => `<div class="calendarHead">${esc(t(x))}</div>`)
+          .join('');
+        $('calendarGrid').innerHTML =
+          labels +
+          Array.from({ length: first }, () => '<span></span>').join('') +
+          Array.from({ length: days }, (_, i) => {
+            const d = `${y}-${String(m + 1).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}`,
+              s = statsFor(d);
+            return `<button class="day ${s.pct >= 70 ? 'good' : s.pct > 0 ? 'mid' : ''}" data-date="${d}">${i + 1}</button>`;
+          }).join('');
+        $('calendarGrid')
+          .querySelectorAll('[data-date]')
+          .forEach((btn) => btn.addEventListener('click', () => dayReview(btn.dataset.date)));
+      }
+      function dayReview(date) {
+        $('dayReview').dataset.date = date;
+        const tr = data.tracking[date] || {},
+          items = data.habits.filter((h) => tr[h.id]?.completed);
+        $('dayReview').innerHTML =
+          `<div class="entry"><b>${esc(t('Day completion', isoLabel(date), percent(statsFor(date).pct)))}</b>${items.length ? items.map((h) => `<p>✓ ${esc(t(h.name))}${tr[h.id].value ? ` (${esc(tr[h.id].value)} ${esc(t(h.unit))})` : ''}</p>`).join('') : `<p class="muted">${esc(t('No completed habits recorded.'))}</p>`}</div>`;
+      }
+      function renderGoals() {
+        $('goalSummary').textContent = t(
+          'Goals count',
+          num(data.goals.filter((g) => Number(g.value) >= Number(g.target)).length),
+          num(data.goals.length),
+        );
+        $('goalsGrid').innerHTML = data.goals
+          .map(
+            (g) =>
+              `<div class="card"><div class="entryHead"><b>${esc(t(g.name))}</b><bdi class="digits" dir="ltr">${Number(g.value) || 0}/${Number(g.target) || 0}</bdi></div><div class="bar"><i style="width:${Math.min(100, ((Number(g.value) || 0) / Math.max(1, Number(g.target) || 1)) * 100)}%"></i></div><div class="actions" style="margin-top:13px"><button class="secondary" data-goal-plus="${g.id}">${esc(t('＋ Progress'))}</button><button class="secondary" data-goal-edit="${g.id}">${esc(t('Edit'))}</button><button class="danger" data-goal-delete="${g.id}">${esc(t('Delete'))}</button></div></div>`,
+          )
+          .join('');
+        $('goalsGrid')
+          .querySelectorAll('[data-goal-plus]')
+          .forEach((b) => b.addEventListener('click', () => goalPlus(Number(b.dataset.goalPlus))));
+        $('goalsGrid')
+          .querySelectorAll('[data-goal-edit]')
+          .forEach((b) => b.addEventListener('click', () => editGoal(Number(b.dataset.goalEdit))));
+        $('goalsGrid')
+          .querySelectorAll('[data-goal-delete]')
+          .forEach((b) =>
+            b.addEventListener('click', () => deleteGoal(Number(b.dataset.goalDelete))),
+          );
+      }
+      function goalPlus(id) {
+        data.goals = data.goals.map((g) =>
+          g.id === id
+            ? { ...g, value: Math.min(Number(g.target) || 1, (Number(g.value) || 0) + 1) }
+            : g,
+        );
+        persist();
+      }
+      function addGoal() {
+        const name = prompt(t('Goal name?'));
+        if (!name?.trim()) return;
+        const target = Number(decimal(prompt(t('Target count?'), 5)));
+        if (!Number.isFinite(target) || target < 1) return toast(t('Enter a valid target.'));
+        data.goals.push({ id: Date.now(), name: name.trim(), value: 0, target });
+        persist();
+      }
+      function editGoal(id) {
+        const g = data.goals.find((x) => x.id === id);
+        if (!g) return;
+        const name = prompt(t('Goal name'), t(g.name));
+        if (!name?.trim()) return;
+        const target = Number(decimal(prompt(t('Target'), g.target)));
+        if (!Number.isFinite(target) || target < 1) return toast(t('Enter a valid target.'));
+        if (name.trim() !== t(g.name)) g.name = name.trim();
+        g.target = target;
+        g.value = Math.min(Number(g.value) || 0, target);
+        persist();
+      }
+      function deleteGoal(id) {
+        if (!confirm(t('Delete this goal?'))) return;
+        data.goals = data.goals.filter((g) => g.id !== id);
+        persist();
+      }
+      function renderProgress() {
+        const p = statsFor(DAY()).pct,
+          dates = Array.from({ length: 7 }, (_, i) => {
+            const d = new Date();
+            d.setDate(d.getDate() - 6 + i);
+            return localDate(d);
+          }),
+          avg = Math.round(dates.reduce((sum, d) => sum + statsFor(d).pct, 0) / 7);
+        $('kpis').innerHTML = [
+          ['Today', p],
+          ['7-day average', avg],
+          ['Active habits', data.habits.filter((h) => h.active).length],
+        ]
+          .map(
+            (x) =>
+              `<div class="card kpi"><p>${esc(t(x[0]))}</p><h2>${esc(x[0] === 'Active habits' ? num(x[1]) : percent(x[1]))}</h2>${!x[0].includes('habits') ? `<div class="bar"><i style="width:${x[1]}%"></i></div>` : ''}</div>`,
+          )
+          .join('');
+        const score = (h) => dates.filter((d) => data.tracking[d]?.[h.id]?.completed).length,
+          rank = [...data.habits.filter((h) => h.active)].sort((a, b) => score(b) - score(a));
+        $('topHabits').innerHTML =
+          rank
+            .slice(0, 4)
+            .map(
+              (h) =>
+                `<div class="settingsRow"><span>${esc(t(h.name))}</span><bdi class="digits" dir="ltr">${score(h)}/7</bdi></div>`,
+            )
+            .join('') || `<p class="muted">${esc(t('No active habits.'))}</p>`;
+        $('focusHabits').innerHTML =
+          rank
+            .slice(-4)
+            .reverse()
+            .map(
+              (h) =>
+                `<div class="settingsRow"><span>${esc(t(h.name))}</span><bdi class="muted digits" dir="ltr">${score(h)}/7</bdi></div>`,
+            )
+            .join('') || `<p class="muted">${esc(t('No active habits.'))}</p>`;
+        $('weekChart').innerHTML = dates
+          .map(
+            (d) =>
+              `<i title="${esc(isoLabel(d))}: ${esc(percent(statsFor(d).pct))}" style="height:${Math.max(5, statsFor(d).pct)}%"></i>`,
+          )
+          .join('');
+      }
+      function renderHabitSettings() {
+        $('habitSettings').innerHTML = data.habits
+          .map(
+            (h) =>
+              `<label class="settingsRow"><span><b>${esc(t(h.name))}</b><small class="muted" style="display:block">${esc(t(h.category))} · ${esc(t(h.frequency))}</small></span><input style="width:auto" type="checkbox" data-active-habit="${esc(h.id)}" ${h.active ? 'checked' : ''}></label>`,
+          )
+          .join('');
+        $('habitSettings')
+          .querySelectorAll('[data-active-habit]')
+          .forEach((input) =>
+            input.addEventListener('change', () => toggleActive(input.dataset.activeHabit)),
+          );
+      }
+      function toggleActive(id) {
+        data.habits = data.habits.map((h) => (h.id === id ? { ...h, active: !h.active } : h));
+        persist();
+      }
+      function canonical(value, fallback) {
+        const clean = (value || '').trim();
+        if (!clean) return fallback;
+        return Object.keys(AR).find((key) => AR[key] === clean) || clean;
+      }
+      function addHabit() {
+        const name = prompt(t('Habit name?'));
+        if (!name?.trim()) return;
+        const category = canonical(prompt(t('Category?'), t('Personal')), 'Personal'),
+          frequency = canonical(prompt(t('Frequency?'), t('Daily')), 'Daily'),
+          unit = canonical(prompt(t('Tracking unit?'), t('Yes/No')), 'Yes/No');
+        data.habits.push({
+          id: 'custom_' + Date.now(),
+          name: name.trim(),
+          category,
+          frequency,
+          unit,
+          active: true,
+        });
+        persist();
+      }
+
+      async function loadJournal(silent = false) {
+        try {
+          const result = await callServer('getJournalEntries');
+          data.journal = Array.isArray(result)
+            ? result
+            : Array.isArray(result?.entries)
+              ? result.entries
+              : [];
+          saveLocal();
+          renderJournal();
+          if (!silent) toast(t('Journal refreshed'));
+        } catch (error) {
+          if (!silent) toast(t('Could not refresh journal: {0}', genericError(error)));
+          throw error;
+        }
+      }
+      function renderJournal() {
+        $('journalEntries').innerHTML = data.journal.length
+          ? [...data.journal]
+              .reverse()
+              .map(
+                (entry) =>
+                  `<article class="entry"><div class="entryHead"><div><b>${esc(entry.title || t('Untitled entry'))}</b><div class="muted small">${esc(isoLabel(entry.date))} · ${esc(t(entry.mood || ''))}</div></div><button class="secondary small" data-coach-entry="${esc(entry.id)}">${esc(t('Ask AI about this'))}</button></div><p dir="auto">${esc(entry.text || '')}</p>${entry.audioUrl ? `<a href="${esc(entry.audioUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('Open voice recording in Google Drive ↗'))}</a>` : ''}</article>`,
+              )
+              .join('')
+          : `<div class="empty muted">${esc(t('No journal entries yet. Your first entry can start here.'))}</div>`;
+        $('journalEntries')
+          .querySelectorAll('[data-coach-entry]')
+          .forEach((btn) =>
+            btn.addEventListener('click', () => askCoachForEntry(btn.dataset.coachEntry)),
+          );
+      }
+      function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+      function audioExtension(type = '') {
+        if (type.includes('mp4')) return 'm4a';
+        if (type.includes('ogg')) return 'ogg';
+        if (type.includes('mpeg')) return 'mp3';
+        return 'webm';
+      }
+      async function saveJournalEntry(event) {
+        event.preventDefault();
+        const title = $('journalTitle').value.trim(),
+          text = $('journalText').value.trim();
+        if (!text && !recordedBlob)
+          return toast(t('Write something or record a voice note first.'));
+        if (recordedBlob && !serverConnected)
+          return toast(
+            t('Voice notes need a Google connection to save. This audio is still in your draft.'),
+          );
+        const btn = event.submitter || event.currentTarget.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = t('Saving...');
+        try {
+          let audio = null;
+          if (recordedBlob) {
+            const mimeType = recordedBlob.type || 'audio/webm';
+            audio = {
+              dataUrl: await blobToDataUrl(recordedBlob),
+              filename: `voice-note-${Date.now()}.${audioExtension(mimeType)}`,
+              mimeType,
+            };
+          }
+          const entry = {
+            id: 'j_' + Date.now(),
+            title,
+            date: DAY(),
+            createdAt: new Date().toISOString(),
+            text,
+            mood: $('journalMood').value,
+            audio,
+          };
+          if (serverConnected) {
+            const saved = await callServer('saveJournalEntry', [entry]);
+            data.journal.push(saved?.entry || { ...entry, audio: null });
+          } else {
+            data.journal.push({ ...entry, audio: null });
+            noteLocalChange();
+          }
+          const savedOnDevice = saveLocal();
+          if (!serverConnected) {
+            setConnection(
+              savedOnDevice
+                ? 'Journal saved on this device only.'
+                : 'Could not save the journal on this device.',
+              'disconnected',
+            );
+            if (!savedOnDevice) {
+              data.journal.pop();
+              return toast(t('Could not save the journal. Your draft is still open.'));
+            }
+          }
+          $('journalTitle').value = '';
+          $('journalText').value = '';
+          clearAudio();
+          renderJournal();
+          toast(
+            t(
+              serverConnected
+                ? 'Journal entry saved'
+                : savedOnDevice
+                  ? 'Journal saved on this device only.'
+                  : 'Could not save the journal on this device.',
+            ),
+          );
+        } catch (error) {
+          toast(t('Save failed: {0}', genericError(error)));
+        } finally {
+          btn.disabled = false;
+          btn.textContent = t('Save journal entry');
+        }
+      }
+      function audioPreviewElement() {
+        const preview = $('audioPreview');
+        if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
+        return preview;
+      }
+      function clearAudio() {
+        recordedBlob = null;
+        const preview = audioPreviewElement();
+        preview.removeAttribute('src');
+        preview.removeAttribute('data-object-url');
+        preview.style.display = 'none';
+        $('audioUpload').value = '';
+        setRecordingStatus('Recording stays on this page until you save the entry.');
+      }
+      async function startRecording() {
+        try {
+          if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
+            throw localizedError('Voice recording is not supported by this browser.');
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recording = [];
+          const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+          const mimeType = types.find((type) => MediaRecorder.isTypeSupported(type));
+          recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+          recorder.ondataavailable = (event) => {
+            if (event.data?.size) recording.push(event.data);
+          };
+          recorder.onstop = () => {
+            recordedBlob = new Blob(recording, {
+              type: recorder.mimeType || mimeType || 'audio/webm',
+            });
+            setAudioPreview(recordedBlob);
+            setRecordingStatus('Recording ready. Save the journal entry to upload it.');
+            stream.getTracks().forEach((track) => track.stop());
+          };
+          recorder.start();
+          $('recordBtn').disabled = true;
+          $('stopBtn').disabled = false;
+          setRecordingStatus('Recording... speak naturally.');
+        } catch (error) {
+          toast(
+            error.name === 'NotAllowedError'
+              ? t('Allow microphone access in the browser.')
+              : error.appKey
+                ? genericError(error)
+                : t('Microphone unavailable.'),
+          );
+        }
+      }
+      function stopRecording() {
+        if (recorder && recorder.state !== 'inactive') recorder.stop();
+        $('recordBtn').disabled = false;
+        $('stopBtn').disabled = true;
+      }
+      function setAudioPreview(blob) {
+        const preview = audioPreviewElement();
+        const url = URL.createObjectURL(blob);
+        preview.src = url;
+        preview.dataset.objectUrl = url;
+        preview.style.display = 'block';
+      }
+      function uploadAudio(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        if (!file.type.startsWith('audio/')) {
+          event.target.value = '';
+          return toast(t('Choose a valid audio file.'));
+        }
+        if (file.size > 12 * 1024 * 1024) {
+          event.target.value = '';
+          return toast(t('Maximum audio size is 12 MB.'));
+        }
+        recordedBlob = file;
+        setAudioPreview(file);
+        setRecordingStatus('Selected: {0}. Save the entry to upload it.', file.name);
+      }
+      function coachContext() {
+        return {
+          date: DAY(),
+          stats: statsFor(DAY()),
+          tracking: data.tracking[DAY()] || {},
+          prayers: data.prayers[DAY()] || {},
+          review: data.reviews[DAY()] || {},
+          recentEntries: data.journal
+            .slice(-5)
+            .map((e) => ({ date: e.date, title: e.title, text: e.text, mood: e.mood })),
+        };
+      }
+      async function askCoachForEntry(id) {
+        const entry = data.journal.find((x) => String(x.id) === String(id));
+        if (!entry) return;
+        showView('journal');
+        $('coachResult').style.display = 'block';
+        $('coachResult').textContent = t('Thinking...');
+        try {
+          $('coachResult').textContent = await callServer('askGemini', [
+            { tone: $('coachTone').value, entry, context: coachContext() },
+          ]);
+        } catch (error) {
+          $('coachResult').textContent = t('AI error: {0}', genericError(error));
+        }
+      }
+      async function reviewDay() {
+        const btn = $('coachBtn');
+        btn.disabled = true;
+        btn.textContent = t('Reviewing...');
+        $('coachResult').style.display = 'block';
+        $('coachResult').textContent = t(
+          'Your coach is reviewing the information you chose to share...',
+        );
+        try {
+          $('coachResult').textContent = await callServer('askGemini', [
+            { tone: $('coachTone').value, context: coachContext() },
+          ]);
+        } catch (error) {
+          $('coachResult').textContent = t('AI error: {0}', genericError(error));
+        } finally {
+          btn.disabled = false;
+          btn.textContent = t('Review my day');
+        }
+      }
+      async function loadWelcomeMessage() {
+        welcomeView = 'loading';
+        showWelcomeStatus();
+        try {
+          const result = await callServer('getDailyWelcome', [coachContext()]);
+          if (result?.message) {
+            $('welcomeMessage').textContent = result.message;
+            welcomeView = 'remote';
+          } else welcomeView = 'default';
+        } catch (error) {
+          welcomeView = 'default';
+          console.warn('Welcome message error:', error);
+        }
+        showWelcomeStatus();
+      }
+
+      // Weekly calculations read the tracker’s dated records. Manually added weights stay separate.
+      const WEEK_WEIGHT_KEY = 'akpLifeTrackerWeekWeightV1';
+      const WEEK_TEXT = {
+        tab: ['Week', 'الأسبوع'],
+        title: ['Your week', 'أسبوعك'],
+        now: ['This week', 'الأسبوع ده'],
+        prev: ['Previous week', 'الأسبوع اللي فات'],
+        next: ['Next week', 'الأسبوع الجاي'],
+        prayers: ['Prayers', 'الصلاة'],
+        habits: ['Habits', 'العادات'],
+        score: ['Score', 'النتيجة'],
+        empty: ['No log', 'مفيش تسجيل'],
+        noData: ['Nothing logged for this week yet.', 'لسه مفيش تسجيلات للأسبوع ده.'],
+        detail: [
+          'Prayer rate counts prayers marked on time or late out of 5. The score averages what you logged: prayers, habits, or both.',
+          'نسبة الصلاة بتحسب الفروض في وقتها أو بعده من 5. النتيجة متوسط اللي سجّلته: الصلاة أو العادات أو الاتنين.',
+        ],
+        strongest: ['Strongest habit', 'أقوى عادة'],
+        weakest: ['Least completed habit', 'أقل عادة في الإنجاز'],
+        noRanking: ['Not enough logs yet', 'لسه مفيش تسجيلات كفاية'],
+        calculation: ['How it’s calculated', 'الحساب بيتعمل إزاي؟'],
+        rankings: [
+          'Only days with habit activity count here.',
+          'الحساب هنا للأيام اللي سجّلت فيها عادات بس.',
+        ],
+        weights: ['Weight · 8 weeks', 'الوزن · 8 أسابيع'],
+        lineDescription: [
+          'Most recent reading in each week, in kg.',
+          'آخر قياس في كل أسبوع، بالكيلو.',
+        ],
+        noWeight: [
+          'No weights logged yet. Add a reading to start the chart.',
+          'لسه مفيش قياسات وزن. سجّل أول قياس علشان يبدأ الرسم.',
+        ],
+        oneWeight: [
+          'Add another week’s reading to see a trend.',
+          'سجّل قياس في أسبوع تاني علشان تشوف التغيّر.',
+        ],
+        weightAdd: ['Log a weight reading', 'سجّل وزنك'],
+        weightForm: ['Date and weight in kg', 'التاريخ والوزن بالكيلو'],
+        weightDate: ['Date', 'التاريخ'],
+        weightValue: ['Weight (kg)', 'الوزن (كجم)'],
+        weightPlaceholder: ['e.g. 72.5', 'مثال: 72.5'],
+        weightSave: ['Save weight', 'احفظ الوزن'],
+        weightNote: [
+          'Weight entries are stored on this device.',
+          'قياسات الوزن بتتحفظ على الجهاز ده بس.',
+        ],
+        weightSaved: ['Weight saved on this device.', 'الوزن اتحفظ على الجهاز ده.'],
+        weightFailed: [
+          'Could not save weight on this device.',
+          'ماقدرناش نحفظ الوزن على الجهاز ده.',
+        ],
+        weightInvalid: [
+          'Enter a valid weight in kg and a date no later than today.',
+          'اكتب وزن صالح بالكيلو، واختار تاريخ النهارده أو قبله.',
+        ],
+        reading: ['you read on {0} of 7 days', 'قريت {0} أيام من 7'],
+        quran: ['you read Quran on {0} of 7 days', 'قريت قرآن {0} أيام من 7'],
+        shortPrayers: ['you prayed {0} of 35 prayers', 'صلّيت {0} صلاة من 35'],
+        shortHabits: ['you logged habits on {0} of 7 days', 'سجّلت عاداتك في {0} أيام من 7'],
+        down: ['your weight went down {0}', 'وزنك نزل {0}'],
+        up: ['your weight went up {0}', 'وزنك زاد {0}'],
+        same: ['your weight stayed the same', 'وزنك فضل زي ما هو'],
+        latest: ['you logged a weight of {0}', 'سجّلت وزن {0}'],
+        summaryLead: ['This week: {0}.', 'الأسبوع ده: {0}.'],
+        earlierLead: ['That week: {0}.', 'الأسبوع ده: {0}.'],
+        kg: ['{0} kg', '{0} كيلو'],
+        half: ['half a kilo', 'نص كيلو'],
+        graphic: ['Weekly weight readings in kilograms', 'قياسات الوزن الأسبوعية بالكيلو'],
+        dow0: ['Sat', 'سبت'],
+        dow1: ['Sun', 'أحد'],
+        dow2: ['Mon', 'اتنين'],
+        dow3: ['Tue', 'تلات'],
+        dow4: ['Wed', 'أربع'],
+        dow5: ['Thu', 'خميس'],
+        dow6: ['Fri', 'جمعة'],
+      };
+      let viewedWeek = 0;
+      const weekText = (key, ...args) =>
+        WEEK_TEXT[key][isArabic() ? 1 : 0].replace(/\{(\d+)\}/g, (m, i) =>
+          String(args[Number(i)] ?? ''),
+        );
+      function shiftWeekDate(date, n) {
+        const d = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12);
+        d.setDate(d.getDate() + n);
+        return d;
+      }
+      function weekStart(offset = 0) {
+        const now = new Date();
+        return shiftWeekDate(now, -((now.getDay() + 1) % 7) + offset * 7);
+      }
+      function weekDates(offset) {
+        const start = weekStart(offset);
+        return Array.from({ length: 7 }, (_, i) => localDate(shiftWeekDate(start, i)));
+      }
+      const dateShort = (value) => isoLabel(value, false);
+      function weekAmount(value) {
+        return value.toLocaleString('en-US', { maximumFractionDigits: 1, useGrouping: false });
+      }
+      function validKg(value) {
+        return typeof value === 'number' && Number.isFinite(value) && value > 0 && value <= 500;
+      }
+      function weightInput(value) {
+        const raw = decimal(value).trim();
+        return /^\d+(?:\.\d{1,2})?$/.test(raw) ? Number(raw) : NaN;
+      }
+      function readPrivateWeights() {
+        try {
+          const value = JSON.parse(localStorage.getItem(WEEK_WEIGHT_KEY) || '{}');
+          return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+        } catch (error) {
+          return {};
+        }
+      }
+      function weekWeightReadings() {
+        const weights = {};
+        const aliases =
+          /^(?:weight|weigh-in|body weight|weight tracking|وزن|الوزن|وزني|وزن الجسم)$/iu;
+        const units = /^(?:kg|kilograms?|كجم|كيلو|كغ|كيلوجرام|كيلوغرام)$/iu;
+        const habits = data.habits.filter(
+          (h) =>
+            aliases.test(String(h.name ?? '').trim()) && units.test(String(h.unit ?? '').trim()),
+        );
+        for (const [date, entries] of Object.entries(data.tracking)) {
+          for (const h of habits) {
+            const weight = weightInput(entries?.[h.id]?.value);
+            if (validKg(weight)) {
+              weights[date] = weight;
+              break;
+            }
+          }
+        }
+        for (const [date, weight] of Object.entries(readPrivateWeights()))
+          if (isoDatePattern.test(date) && validKg(weight)) weights[date] = weight;
+        return weights;
+      }
+      function daySignals(date, habits) {
+        const prayers = data.prayers[date] || {},
+          tracking = data.tracking[date] || {};
+        const prayerNames = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+        const prayerSet = prayerNames.map((key) => prayers[key]);
+        const prayerSeen = prayerSet.some((x) => ['On Time', 'Late', 'Missed'].includes(x));
+        const prayed = prayerSet.filter((x) => x === 'On Time' || x === 'Late').length;
+        const habitsSeen = habits.some((h) => typeof tracking[h.id]?.completed === 'boolean');
+        const done = habits.filter((h) => tracking[h.id]?.completed === true).length;
+        const rates = [
+          prayerSeen ? prayed * 20 : null,
+          habitsSeen ? (100 * done) / Math.max(1, habits.length) : null,
+        ].filter((x) => x !== null);
+        return {
+          date,
+          prayerSeen,
+          prayed,
+          habitsSeen,
+          done,
+          habitRate: habitsSeen ? Math.round((100 * done) / Math.max(1, habits.length)) : null,
+          score: rates.length ? Math.round(rates.reduce((a, b) => a + b, 0) / rates.length) : null,
+          tracking,
+        };
+      }
+      function weightPoints(weights) {
+        return Array.from({ length: 8 }, (_, i) => {
+          const dates = weekDates(viewedWeek + i - 7),
+            known = dates.filter((d) => validKg(weights[d]));
+          const date = known.at(-1);
+          return { i, date, weight: date ? weights[date] : null, start: dates[0] };
+        });
+      }
+      function chartWeight(points) {
+        const shown = points.filter((p) => p.date);
+        if (!shown.length) return `<p class="weekMuted">${esc(weekText('noWeight'))}</p>`;
+        const floor = Math.min(...shown.map((p) => p.weight)),
+          ceiling = Math.max(...shown.map((p) => p.weight)),
+          span = Math.max(1, ceiling - floor),
+          lower = (floor + ceiling - span) / 2;
+        const X = (i) => (isArabic() ? 550 - i * (500 / 7) : 50 + i * (500 / 7));
+        const Y = (w) => 116 - ((w - lower) / span) * 90;
+        const dots = shown
+          .map(
+            (p) =>
+              `<circle cx="${X(p.i)}" cy="${Y(p.weight)}" r="5"><title>${esc(dateShort(p.date))}: ${esc(weekText('kg', weekAmount(p.weight)))}</title></circle>`,
+          )
+          .join('');
+        const lines = shown
+          .slice(1)
+          .map((p, i) => {
+            const q = shown[i];
+            return `<line x1="${X(q.i)}" y1="${Y(q.weight)}" x2="${X(p.i)}" y2="${Y(p.weight)}" ${p.i - q.i > 1 ? 'stroke-dasharray="7 7"' : ''}/>`;
+          })
+          .join('');
+        const guides = [25, 70, 116]
+          .map((y) => `<path d="M 45,${y} H 555" class="weekChartGuide"/>`)
+          .join('');
+        return `<div class="weekWeightChart"><svg viewBox="0 0 600 133" role="img" aria-label="${esc(weekText('graphic'))}">${guides}<g class="weekChartLine">${lines}</g><g class="weekChartPoints">${dots}</g></svg><div class="weekDatesAxis"><span>${esc(dateShort(points[0].start))}</span><span>${esc(dateShort(points[7].start))}</span></div></div>${shown.length === 1 ? `<p class="weekMuted">${esc(weekText('oneWeight'))}</p>` : ''}`;
+      }
+      function weekSummary(days, weights, points) {
+        const bits = [];
+        const read = days.filter((d) => d.tracking.reading?.completed === true).length;
+        const quran = days.filter((d) => d.tracking.quran?.completed === true).length;
+        const habits = days.filter((d) => d.habitsSeen).length;
+        if (read) bits.push(weekText('reading', read));
+        else if (quran) bits.push(weekText('quran', quran));
+        else if (habits) bits.push(weekText('shortHabits', habits));
+        if (days.some((d) => d.prayerSeen))
+          bits.push(
+            weekText(
+              'shortPrayers',
+              days.reduce((n, d) => n + d.prayed, 0),
+            ),
+          );
+        const observed = days.map((d) => weights[d.date]).filter(validKg);
+        const now = observed.at(-1),
+          before = observed.length > 1 ? observed[0] : points[6].weight;
+        if (validKg(now)) {
+          if (validKg(before)) {
+            const diff = Math.round((now - before) * 10) / 10;
+            const amount =
+              Math.abs(diff) === 0.5
+                ? weekText('half')
+                : weekText('kg', weekAmount(Math.abs(diff)));
+            bits.push(diff === 0 ? weekText('same') : weekText(diff < 0 ? 'down' : 'up', amount));
+          } else bits.push(weekText('latest', weekText('kg', weekAmount(now))));
+        }
+        return bits.length
+          ? weekText(
+              viewedWeek === 0 ? 'summaryLead' : 'earlierLead',
+              bits.join(isArabic() ? '، و' : ', '),
+            )
+          : weekText('noData');
+      }
+      function renderWeek() {
+        const tab = $('weekTab');
+        if (!tab) return;
+        tab.querySelector('.tab-label').textContent = weekText('tab');
+        if (!$('week').classList.contains('active')) return;
+        for (const el of $('week').querySelectorAll('[data-week-copy]'))
+          el.textContent = weekText(el.dataset.weekCopy);
+        $('weekWeight').placeholder = weekText('weightPlaceholder');
+        $('weekWeightDate').max = DAY();
+        if (!$('weekWeightDate').value) $('weekWeightDate').value = DAY();
+        const dates = weekDates(viewedWeek),
+          dateText = (key) => isoLabel(key);
+        for (const el of $('week').querySelectorAll('[data-week-label]')) {
+          const key = el.dataset.weekLabel;
+          el.setAttribute('aria-label', weekText(key));
+          el.title = weekText(key);
+          el.textContent = key === 'prev' ? (isArabic() ? '›' : '‹') : isArabic() ? '‹' : '›';
+        }
+        $('weekRange').textContent = dateText(dates[0]) + ' / ' + dateText(dates[6]);
+        $('weekNext').disabled = viewedWeek === 0;
+        $('weekCurrent').hidden = viewedWeek === 0;
+        const relevant = data.habits.filter(
+          (h) =>
+            h.active ||
+            dates.some((date) => typeof data.tracking[date]?.[h.id]?.completed === 'boolean'),
+        );
+        const days = dates.map((date) => daySignals(date, relevant)),
+          weights = weekWeightReadings(),
+          points = weightPoints(weights);
+        $('weekSummary').textContent = weekSummary(days, weights, points);
+        const dash = '·';
+        $('weekCells').innerHTML = days
+          .map((d, i) => {
+            const day = weekText('dow' + i),
+              hasLog = d.score !== null,
+              upcoming = d.date > DAY();
+            const p = d.prayerSeen ? `${d.prayed}/5` : dash,
+              h = d.habitsSeen ? percent(d.habitRate) : dash,
+              sc = hasLog ? percent(d.score) : dash;
+            return `<div class="weekCell${hasLog ? ' weekLogged' : ''}${d.date === DAY() ? ' weekToday' : ''}" aria-label="${esc(dateText(d.date))}${!hasLog ? ', ' + esc(weekText('empty')) : ', ' + esc(weekText('prayers') + ' ' + p + ', ' + weekText('habits') + ' ' + h + ', ' + weekText('score') + ' ' + sc)}"><b>${esc(day)}</b><span class="weekDayNum">${Number(d.date.slice(8))}</span><bdi class="digits">${upcoming ? dash : p}</bdi><bdi class="digits">${h}</bdi><bdi class="digits weekScore">${sc}</bdi></div>`;
+          })
+          .join('');
+        const habitDays = days.filter((d) => d.habitsSeen);
+        const rank = relevant
+          .map((h, i) => ({
+            h,
+            i,
+            count: habitDays.filter((d) => d.tracking[h.id]?.completed === true).length,
+          }))
+          .sort((a, b) => b.count - a.count || a.i - b.i);
+        const best = habitDays.length ? rank[0] : null,
+          worst = habitDays.length && rank.length > 1 ? rank.at(-1) : null;
+        for (const [id, item] of [
+          ['weekStrong', best],
+          ['weekWeak', worst],
+        ]) {
+          $(id).textContent = item ? t(item.h.name) : weekText('noRanking');
+          $(id + 'Count').textContent = item ? `${item.count}/${habitDays.length}` : '';
+        }
+        $('weekWeightGraph').innerHTML = chartWeight(points);
+        const last = points.filter((p) => p.date).at(-1);
+        $('weekCurrentWeight').textContent = last ? weekText('kg', weekAmount(last.weight)) : '';
+      }
+      function initWeek() {
+        $('weekPrev').addEventListener('click', () => {
+          viewedWeek--;
+          renderWeek();
+        });
+        $('weekNext').addEventListener('click', () => {
+          if (viewedWeek < 0) {
+            viewedWeek++;
+            renderWeek();
+          }
+        });
+        $('weekCurrent').addEventListener('click', () => {
+          viewedWeek = 0;
+          renderWeek();
+        });
+        $('weekTab').addEventListener('click', renderWeek);
+        $('weekWeightForm').addEventListener('submit', (event) => {
+          event.preventDefault();
+          const date = $('weekWeightDate').value,
+            value = weightInput($('weekWeight').value);
+          if (!isoDatePattern.test(date) || date > DAY() || !validKg(value)) {
+            toast(weekText('weightInvalid'));
+            return;
+          }
+          try {
+            const weights = readPrivateWeights();
+            weights[date] = value;
+            localStorage.setItem(WEEK_WEIGHT_KEY, JSON.stringify(weights));
+            $('weekWeight').value = '';
+            renderWeek();
+            toast(weekText('weightSaved'));
+          } catch (error) {
+            toast(weekText('weightFailed'));
+          }
+        });
+      }
+
+      function showView(id) {
+        document
+          .querySelectorAll('.nav button')
+          .forEach((button) => button.classList.toggle('active', button.dataset.view === id));
+        document
+          .querySelectorAll('.view')
+          .forEach((view) => view.classList.toggle('active', view.id === id));
+        if (id === 'journal' && serverConnected) loadJournal(true).catch(() => {});
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      function exportBackup() {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+          url = URL.createObjectURL(blob),
+          a = document.createElement('a');
+        a.href = url;
+        a.download = `AKP_Backup_${DAY()}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+      function importBackup(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed.habits || !parsed.tracking) throw localizedError('Invalid backup file.');
+            data = mergeData(parsed);
+            await persist();
+            toast(t('Backup imported'));
+          } catch (error) {
+            toast(t('Import failed: {0}', genericError(error)));
+          } finally {
+            event.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // Navigation, controls, and first launch.
+      function bindEvents() {
+        document.querySelectorAll('[data-language]').forEach((button) =>
+          button.addEventListener('click', () => {
+            const first = !$('languageChoice').hidden;
+            setLanguage(button.dataset.language, true);
+            if (first) document.querySelector('.nav .active').focus();
+            else button.focus();
+            if ($('dayReview').dataset.date) dayReview($('dayReview').dataset.date);
+            render();
+          }),
+        );
+        $('languageChoice').addEventListener('keydown', (event) => {
+          if (event.key === 'Tab') {
+            const buttons = $('languageChoice').querySelectorAll('button');
+            if (
+              (event.shiftKey && document.activeElement === buttons[0]) ||
+              (!event.shiftKey && document.activeElement === buttons[1])
+            ) {
+              event.preventDefault();
+              buttons[event.shiftKey ? 1 : 0].focus();
+            }
+          }
+        });
+        document
+          .querySelectorAll('.nav button')
+          .forEach((button) =>
+            button.addEventListener('click', () => showView(button.dataset.view)),
+          );
+        $('saveProudBtn').addEventListener('click', saveProud);
+        $('closeModalBtn').addEventListener('click', closeModal);
+        $('modal').addEventListener('click', (event) => {
+          if (event.target === $('modal')) closeModal();
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') closeModal();
+        });
+        $('addGoalBtn').addEventListener('click', addGoal);
+        $('addHabitBtn').addEventListener('click', addHabit);
+        $('refreshJournalBtn').addEventListener('click', () => loadJournal(false).catch(() => {}));
+        $('journalForm').addEventListener('submit', saveJournalEntry);
+        $('recordBtn').addEventListener('click', startRecording);
+        $('stopBtn').addEventListener('click', stopRecording);
+        $('audioUpload').addEventListener('change', uploadAudio);
+        $('coachBtn').addEventListener('click', reviewDay);
+        $('themeBtn').addEventListener('click', () => {
+          data.settings.theme = data.settings.theme === 'dark' ? 'light' : 'dark';
+          persist();
+        });
+        $('saveSettingsBtn').addEventListener('click', () => {
+          data.settings.name = $('nameInput').value.trim() || 'Omar';
+          data.settings.theme = $('themeSelect').value;
+          persist();
+          toast(t('Settings saved'));
+        });
+        $('syncBtn').addEventListener('click', () => syncFromServer(false));
+        $('syncBtn2').addEventListener('click', () => syncFromServer(false));
+        $('exportBtn').addEventListener('click', exportBackup);
+        $('importFile').addEventListener('change', importBackup);
+      }
+      async function initializeApp() {
+        const svg = new XMLSerializer().serializeToString($('brandMark'));
+        $('appFavicon').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        loadLocal();
+        collectStaticLabels();
+        bindEvents();
+        initWeek();
+        setLanguage(chosenLang || data.settings.language);
+        render();
+        showWelcomeStatus();
+        if (!['en', 'ar'].includes(chosenLang)) {
+          $('appSidebar').inert = true;
+          $('appMain').inert = true;
+          $('languageChoice').hidden = false;
+          $('firstArabic').focus();
+        }
+        await syncFromServer(true);
+        if (serverConnected) await loadWelcomeMessage();
+      }
+      if (document.readyState === 'loading')
+        document.addEventListener('DOMContentLoaded', initializeApp);
+      else initializeApp();
+    </script>
+  </body>
 </html>
